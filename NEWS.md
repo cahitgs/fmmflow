@@ -1,0 +1,18 @@
+# fmmflow 0.1.0
+
+Initial release.
+
+* Presets `lpa`, `fmm1`-`fmm4`, `fma` built on OpenMx
+  (`mxExpectationMixture`), with invariance imposed through shared
+  parameter labels.
+* Two-stage Mplus-style multistart driver with three rotating anchor
+  strategies (k-means, random exemplar, uniform-range), full-precision
+  stage-1 optimization, `mxTryHard` fallback, and per-start logging.
+* FIML for missing data; posterior probabilities computed from implied
+  moments and validated by reconstructing the optimizer -2LL.
+* Fit indices: AIC, BIC, aBIC, CAIC, AWE, relative entropy, smallest
+  class, average posterior probabilities; `fit_table()` export.
+* Parametric bootstrapped LRT (`blrt()`).
+* `simulate_fmm()` and the packaged `fmm_sim` dataset; Mplus
+  gold-standard regression tests on `inst/extdata/fmm_demo.dat`.
+* ggplot2 plots: IC elbow, class profiles, entropy.

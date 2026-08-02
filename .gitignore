@@ -1,0 +1,7 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+# outputs generated from private research data - never commit
+dev/out/
+*.tar.gz

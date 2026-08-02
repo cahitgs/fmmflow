@@ -1,0 +1,152 @@
+---
+title: "A complete factor mixture workflow with fmmflow"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{A complete factor mixture workflow with fmmflow}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE, comment = "#>", fig.width = 6.5, fig.height = 4
+)
+```
+
+```{r setup}
+library(fmmflow)
+```
+
+## Why factor mixture models?
+
+Latent profile analysis (LPA) assumes that all covariation between
+indicators is explained by class membership. When a *common factor* also
+runs through the indicators (a general response tendency, a shared method
+effect, a `g`-like dimension), a plain LPA confounds that shared level with
+profile shape: it needs extra spurious classes to soak up the factor
+variance. A factor mixture model (FMM) adds the common factor and lets the
+classes describe *shape*, which is usually what substantive theory is
+about (Clark et al., 2013; Morin et al., 2016; Morin & Litalien, 2019).
+
+The packaged `fmm_sim` dataset (see `?fmm_sim`) is simulated from exactly
+this scenario: three classes with *crossing* intercept profiles plus one
+common factor. We know the truth, so we can watch each step of the
+workflow do its job.
+
+```{r}
+head(fmm_sim)
+```
+
+## Step 1 - check the data
+
+```{r}
+ind <- paste0("y", 1:6)
+check_fmm_data(fmm_sim, ind)
+```
+
+## Step 2 - enumerate classes under LPA and FMA
+
+`fit_fmm()` fits one preset across a range of class counts with
+Mplus-style multiple random starts. `?fmm_presets` documents the
+parameterizations. For a real analysis, use more starts (for example
+`fmm_starts(60, 15)`) -- the small numbers here keep the vignette fast.
+
+```{r, message = FALSE, warning = FALSE}
+st <- fmm_starts(n_initial = 6, n_final = 2, seed = 1)
+lpa_run <- fit_fmm(fmm_sim, ind, classes = 1:3, model = "lpa",
+                   starts = st, verbose = FALSE)
+fma_run <- fit_fmm(fmm_sim, ind, classes = 1:3, model = "fma",
+                   starts = st, verbose = FALSE)
+```
+
+```{r}
+fit_table(list(lpa_run, fma_run), digits = 1)
+```
+
+The factor mixture rows dominate every criterion at the same `k`: the
+common factor is real, and LPA pays for ignoring it. Two diagnostics you
+should always read alongside the table: `best_ll_reps` (did the best
+loglikelihood replicate? if 1, raise the starts) and
+`smallest_class_pct` (tiny classes are a red flag).
+
+```{r}
+plot_ic(fma_run)
+plot_entropy(fma_run)
+```
+
+## Step 3 - inspect the retained model
+
+```{r}
+best <- fma_run$fits$k3
+best
+```
+
+```{r}
+plot_profiles(best)
+plot_profiles(best, standardized = TRUE)
+```
+
+The crossing shapes are the generating profiles; compare with
+`?fmm_sim`. The full parameter table with standard errors:
+
+```{r}
+head(coef(best, type = "tidy"), 12)
+```
+
+## Step 4 - classification and export
+
+```{r}
+aug <- fmm_augment(best)
+head(aug[, c("y1", "y6", ".class", ".prob_max")])
+table(true = fmm_sim$class, assigned = classify(best))
+```
+
+`fmm_augment()` is the bridge to downstream analyses (predictors and
+outcomes of membership). Note that treating modal assignments as known
+classes ignores classification error; with entropy near 1 this is benign,
+otherwise consider three-step corrections.
+
+## Step 5 - bootstrapped likelihood ratio test
+
+The LMR/VLMR test printed by Mplus (TECH11) is a proprietary analytic
+approximation; fmmflow instead provides the parametric bootstrapped LRT,
+which performed best in the simulations of Nylund et al. (2007). It
+refits both models on every bootstrap draw, so it is expensive -- budget
+`n_boot = 99` or more with realistic starts for a paper.
+
+```{r, eval = FALSE}
+blrt(fma_run, k = 2:3, n_boot = 99, seed = 1,
+     starts = fmm_starts(8, 2))
+```
+
+## Notes on estimation
+
+* Estimation is maximum likelihood via OpenMx, with full-information
+  handling of missing data (`na_action = "fiml"`). Mplus `MLR` yields the
+  same loglikelihood and point estimates; only standard errors differ.
+* Mixture likelihoods are multimodal. fmmflow's starts rotate three anchor
+  strategies (k-means, random exemplars, uniform-range draws) and polish
+  the best solutions to full precision, but no finite number of starts
+  *guarantees* the global maximum -- replicate the best loglikelihood
+  before trusting a solution, exactly as you would in Mplus.
+* Classes are reported sorted by the model-implied mean of the first
+  indicator, so class labels are stable across runs and comparable across
+  `k` (mixture class labels are otherwise arbitrary).
+
+## References
+
+* Clark, S. L., Muthen, B., Kaprio, J., D'Onofrio, B. M., Viken, R., &
+  Rose, R. J. (2013). Models and strategies for factor mixture analysis.
+  *Structural Equation Modeling, 20*(4), 681-703.
+* Morin, A. J. S., Boudrias, J.-S., Marsh, H. W., Madore, I., &
+  Desrumaux, P. (2016). Further reflections on disentangling shape and
+  level effects in person-centered analyses: An illustration exploring
+  the dimensionality of psychological health. *Structural Equation
+  Modeling: A Multidisciplinary Journal, 23*(3), 438-454.
+* Morin, A. J. S., & Litalien, D. (2019). Mixture modeling for lifespan
+  developmental research. In *Oxford Research Encyclopedia of
+  Psychology*. Oxford University Press.
+* Nylund, K. L., Asparouhov, T., & Muthen, B. O. (2007). Deciding on the
+  number of classes in latent class analysis and growth mixture modeling:
+  A Monte Carlo simulation study. *Structural Equation Modeling, 14*(4),
+  535-569.

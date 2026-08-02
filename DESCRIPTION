@@ -1,0 +1,36 @@
+Package: fmmflow
+Title: Factor Mixture Model Workflow with 'OpenMx'
+Version: 0.1.0
+Authors@R:
+    person("Mehmet Cahit", "Marangoz", , "cahitgs@gmail.com", role = c("aut", "cre"))
+Description: Specify, estimate, and compare latent profile and factor
+    mixture models with 'OpenMx'. Provides Mplus-style multiple random
+    starts, class enumeration across a taxonomy of factor mixture
+    parameterizations, information criteria, entropy and classification
+    diagnostics, a parametric bootstrapped likelihood ratio test,
+    posterior classification, and 'ggplot2' visualizations.
+License: MIT + file LICENSE
+URL: https://github.com/cahitgs/fmmflow
+BugReports: https://github.com/cahitgs/fmmflow/issues
+Depends:
+    R (>= 4.1)
+Imports:
+    ggplot2 (>= 3.4),
+    OpenMx (>= 2.21),
+    stats,
+    utils
+Suggests:
+    bslib,
+    DT,
+    haven,
+    knitr,
+    rmarkdown,
+    shiny (>= 1.7),
+    testthat (>= 3.0.0)
+VignetteBuilder:
+    knitr
+Config/testthat/edition: 3
+Encoding: UTF-8
+LazyData: true
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 8.0.0
