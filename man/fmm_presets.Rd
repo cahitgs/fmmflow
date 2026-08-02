@@ -17,11 +17,13 @@ class submodels.
 }
 \details{
 The presets follow the factor mixture taxonomy of Clark et al. (2013)
-plus the factor mixture analysis (FMA) specification introduced by
-Morin and Marsh (2015) and recommended for applied profile research by
-Morin and colleagues. Class-varying intercepts can represent level as
-well as shape differences between classes, so whether classes reflect
-shape, level, or both should be judged from the model-implied profiles:
+plus the class-invariant factor mixture analysis (FMA) specification
+(Model 3 of Morin and Marsh, 2015); Morin, Boudrias, et al. (2016)
+discuss its boundary conditions and bifactor-based alternatives when
+meaningful global and specific dimensions coexist. Class-varying
+intercepts can represent level as well as shape differences between
+classes, so whether classes reflect shape, level, or both should be
+judged from the model-implied profiles:
 \itemize{
 \item \code{lpa}: latent profile analysis, no factor. Class-specific means; residual
 variances class-varying (\code{residuals = "varying"}, default) or invariant.

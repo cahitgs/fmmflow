@@ -47,10 +47,14 @@ local optima (the Mplus \code{STARTS} strategy). \code{fmm_starts()} bundles the
 settings used by \code{\link[=fit_fmm]{fit_fmm()}} and \code{\link[=fit_fmm_single]{fit_fmm_single()}}.
 }
 \details{
-Estimation runs in two stages: \code{n_initial} perturbed starts are run
-cheaply (iteration-capped, loose tolerance, no standard errors), then the
+Estimation runs in two stages: \code{n_initial} perturbed starts are run at
+full optimizer precision (default tolerances and a generous
+major-iteration ceiling; only standard errors are skipped), then the
 best \code{n_final} solutions are polished to full convergence, and standard
-errors are computed once for the winner.
+errors are computed once for the winner. Stage-1 runs are deliberately
+not tolerance-loosened: near wide-variance basins the surface is flat,
+and early stopping would rank those starts badly and filter the global
+optimum out of stage 2.
 }
 \examples{
 fmm_starts(n_initial = 24, n_final = 6, seed = 123)

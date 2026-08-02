@@ -5,10 +5,14 @@
 #' local optima (the Mplus `STARTS` strategy). `fmm_starts()` bundles the
 #' settings used by [fit_fmm()] and [fit_fmm_single()].
 #'
-#' Estimation runs in two stages: `n_initial` perturbed starts are run
-#' cheaply (iteration-capped, loose tolerance, no standard errors), then the
+#' Estimation runs in two stages: `n_initial` perturbed starts are run at
+#' full optimizer precision (default tolerances and a generous
+#' major-iteration ceiling; only standard errors are skipped), then the
 #' best `n_final` solutions are polished to full convergence, and standard
-#' errors are computed once for the winner.
+#' errors are computed once for the winner. Stage-1 runs are deliberately
+#' not tolerance-loosened: near wide-variance basins the surface is flat,
+#' and early stopping would rank those starts badly and filter the global
+#' optimum out of stage 2.
 #'
 #' @param n_initial Number of stage-1 random starts (first Mplus `STARTS`
 #'   number). Start 1 is always the unperturbed, k-means-anchored base set;
