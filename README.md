@@ -5,11 +5,14 @@ A complete **factor mixture model (FMM) workflow** on top of
 specification through presets (`lpa`, `fmm1`-`fmm4`, `fma`), Mplus-style
 multiple random starts, class enumeration, information criteria and
 classification diagnostics, a bootstrapped likelihood ratio test,
-posterior classification, and ggplot2 visualizations.
+posterior classification, ggplot2 visualizations, and a point-and-click
+Shiny interface (`run_fmm_app()`).
 
-Validated against Mplus: on the shipped demo data the k = 3 factor
-mixture reproduces the Mplus solution to numerical precision
-(loglikelihood difference 1e-4; loadings identical to three decimals).
+Benchmarked against Mplus: the focal three-class factor mixture and
+three-class LPA reproduce the Mplus solutions on the shipped demo data
+to numerical precision (loglikelihood difference 1e-4; loadings
+identical to three decimals). The benchmark covers these focal models,
+not yet the full preset family.
 
 ## Installation
 
@@ -31,7 +34,7 @@ until CRAN's OpenMx has been rebuilt against RcppParallel >= 6.2.0.
 Then install fmmflow from GitHub:
 
 ```r
-devtools::install_github("cahitgs/fmmflow")
+remotes::install_github("cahitgs/fmmflow")
 ```
 
 ## Quick start
@@ -76,6 +79,5 @@ equals `fmm3`.
 
 ## Roadmap
 
-* Shiny front end embedded in the package (`run_fmm_app()`).
 * Covariates/distal outcomes (three-step / BCH corrections).
 * Multiple-group (KNOWNCLASS-style) profile similarity analysis.

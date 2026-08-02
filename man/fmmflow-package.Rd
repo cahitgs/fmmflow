@@ -8,6 +8,14 @@
 \description{
 Specify, estimate, and compare latent profile and factor mixture models with 'OpenMx'. Provides Mplus-style multiple random starts, class enumeration across a taxonomy of factor mixture parameterizations, information criteria, entropy and classification diagnostics, a parametric bootstrapped likelihood ratio test, posterior classification, and 'ggplot2' visualizations.
 }
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://github.com/cahitgs/fmmflow}
+  \item Report bugs at \url{https://github.com/cahitgs/fmmflow/issues}
+}
+
+}
 \author{
 \strong{Maintainer}: Mehmet Cahit Marangoz \email{cahitgs@gmail.com}
 

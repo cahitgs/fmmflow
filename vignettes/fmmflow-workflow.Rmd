@@ -24,9 +24,13 @@ indicators is explained by class membership. When a *common factor* also
 runs through the indicators (a general response tendency, a shared method
 effect, a `g`-like dimension), a plain LPA confounds that shared level with
 profile shape: it needs extra spurious classes to soak up the factor
-variance. A factor mixture model (FMM) adds the common factor and lets the
-classes describe *shape*, which is usually what substantive theory is
-about (Clark et al., 2013; Morin et al., 2016; Morin & Litalien, 2019).
+variance. A factor mixture model (FMM) adds the common factor, which
+absorbs the shared level and reduces LPA's tendency to approximate a
+continuous dimension with extra classes (Clark et al., 2013; Morin &
+Marsh, 2015; Morin et al., 2016; Morin & Litalien, 2019). The resulting
+classes *may* then describe shape -- but class-varying intercepts can
+also carry level differences, so whether classes reflect shape, level,
+or both must still be judged from the model-implied profiles.
 
 The packaged `fmm_sim` dataset (see `?fmm_sim`) is simulated from exactly
 this scenario: three classes with *crossing* intercept profiles plus one
@@ -146,6 +150,11 @@ blrt(fma_run, k = 2:3, n_boot = 99, seed = 1,
 * Morin, A. J. S., & Litalien, D. (2019). Mixture modeling for lifespan
   developmental research. In *Oxford Research Encyclopedia of
   Psychology*. Oxford University Press.
+* Morin, A. J. S., & Marsh, H. W. (2015). Disentangling shape from level
+  effects in person-centered analyses: An illustration based on
+  university teachers' multidimensional profiles of effectiveness.
+  *Structural Equation Modeling: A Multidisciplinary Journal, 22*(1),
+  39-59.
 * Nylund, K. L., Asparouhov, T., & Muthen, B. O. (2007). Deciding on the
   number of classes in latent class analysis and growth mixture modeling:
   A Monte Carlo simulation study. *Structural Equation Modeling, 14*(4),
