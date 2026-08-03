@@ -1,5 +1,10 @@
 # fmmflow 0.1.1
 
+* Shiny app: an empty or inconsistent random-starts setting (e.g. a
+  cleared "Random starts" box, or final-stage starts exceeding
+  initial-stage starts) crashed the whole app when "Fit models" was
+  clicked, because the `fmm_starts()` validation error escaped the fit
+  observer. The app now shows an error notification and stays alive.
 * Indicator column names are now validated before estimation, in both
   `check_fmm_data()` and `fit_fmm_single()`: names must consist of
   letters (any script), digits, and underscores, and start with a

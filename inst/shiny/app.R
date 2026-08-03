@@ -313,8 +313,18 @@ server <- function(input, output, session) {
       return()
     }
     ks <- seq(input$classes[1], input$classes[2])
-    st <- fmm_starts(n_initial = input$n_initial, n_final = input$n_final,
-                     seed = input$seed)
+    st <- tryCatch(
+      fmm_starts(n_initial = input$n_initial, n_final = input$n_final,
+                 seed = input$seed),
+      error = function(e) e)
+    if (inherits(st, "error")) {
+      showNotification(
+        paste("Invalid random-starts settings:", conditionMessage(st),
+              "Check that both start counts and the seed are filled in and",
+              "that final-stage starts do not exceed initial-stage starts."),
+        type = "error", duration = 12)
+      return()
+    }
     fit_lpa_too <- isTRUE(input$with_lpa) && input$preset != "lpa"
     total_steps <- length(ks) * (1L + fit_lpa_too)
     rv$run <- NULL; rv$lpa <- NULL; rv$blrt <- NULL
