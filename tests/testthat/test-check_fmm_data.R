@@ -10,6 +10,22 @@ test_that("check_fmm_data validates structural errors", {
   expect_error(check_fmm_data(d, c("y1", "const")), "zero variance")
 })
 
+test_that("indicator names unusable for estimation are rejected early", {
+  d <- fmm_sim
+  names(d)[1:2] <- c("Soru 1", "soru.2")
+  expect_error(check_fmm_data(d, c("Soru 1", "soru.2")), "letters, digits")
+  expect_error(fit_fmm_single(d, c("Soru 1", "soru.2"), k = 1),
+               "letters, digits")
+})
+
+test_that("letter/digit/underscore names (non-ASCII letters included) pass", {
+  d <- fmm_sim
+  nm <- paste0("Kayg\u0131_", 1:6)  # Turkish dotless-i via escape (keeps file ASCII)
+  names(d)[1:6] <- nm
+  chk <- check_fmm_data(d, nm)
+  expect_s3_class(chk, "fmm_check")
+})
+
 test_that("check_fmm_data reports missingness and allow_missing", {
   d <- fmm_sim
   d$y1[1:10] <- NA

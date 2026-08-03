@@ -51,10 +51,12 @@ fit_fmm_single <- function(data, indicators, k, model = "fma",
   optimizer <- match.arg(optimizer)
   k <- as.integer(k)
   stopifnot(k >= 1L)
+  assert_indicator_names(indicators)
   plan <- preset_plan(model, residuals)
 
   X <- data[indicators]
-  X <- as.data.frame(lapply(X, as.numeric))
+  X <- as.data.frame(X)  # tibble-safe; as.data.frame(lapply(...)) would mangle names
+  X[] <- lapply(X, as.numeric)
   all_na <- rowSums(!is.na(X)) == 0L
   if (any(all_na)) {
     message("Dropping ", sum(all_na), " row(s) with all indicators missing.")

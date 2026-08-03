@@ -25,9 +25,10 @@ An object of class \code{fmm_check}: a list with elements \code{valid},
 }
 \description{
 Validates a data frame and a set of indicator variables before model
-fitting: existence, numeric type, non-zero variance, missingness, and
-sample size. Hard violations raise errors; softer concerns are collected
-as notes and emitted as warnings.
+fitting: existence, name validity (letters, digits, and underscores only,
+starting with a letter -- spaces and dots break estimation), numeric type,
+non-zero variance, missingness, and sample size. Hard violations raise
+errors; softer concerns are collected as notes and emitted as warnings.
 }
 \examples{
 chk <- check_fmm_data(fmm_sim, paste0("y", 1:6))

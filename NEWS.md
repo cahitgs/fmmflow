@@ -1,3 +1,15 @@
+# fmmflow 0.1.1
+
+* Indicator column names are now validated before estimation, in both
+  `check_fmm_data()` and `fit_fmm_single()`: names must consist of
+  letters (any script), digits, and underscores, and start with a
+  letter. Previously, names containing spaces or dots passed the data
+  check but every model failed with the misleading error "undefined
+  columns selected" (an internal conversion silently renamed the
+  columns mid-fit, and OpenMx rejects `.` in variable names). The
+  check now raises a clear error with renaming advice, and the
+  internal conversion no longer alters column names.
+
 # fmmflow 0.1.0
 
 Initial release.

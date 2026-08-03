@@ -16,6 +16,22 @@ logsumexp_rows <- function(m) {
 
 `%||%` <- function(a, b) if (is.null(a)) b else a
 
+# Indicator names must survive both base-R data-frame conversions (which
+# mangle non-syntactic names) and OpenMx model naming (which rejects '.').
+# Safe set: letters in any script, digits, underscores, starting with a letter.
+assert_indicator_names <- function(indicators) {
+  bad <- indicators[!grepl("^\\p{L}[\\p{L}0-9_]*$", indicators, perl = TRUE)]
+  if (length(bad)) {
+    stop("Indicator name(s) not usable for estimation: ",
+         paste(sQuote(bad), collapse = ", "),
+         ". Use only letters, digits, and underscores, starting with a letter",
+         " (no spaces or dots). Rename the columns first, e.g. ",
+         "names(data) <- gsub(\"[^A-Za-z0-9_]\", \"_\", names(data)).",
+         call. = FALSE)
+  }
+  invisible(indicators)
+}
+
 # OpenMx status codes considered converged.
 mx_status_ok <- function(code) {
   !is.null(code) && length(code) == 1L && is.finite(code) && code %in% c(0, 1)

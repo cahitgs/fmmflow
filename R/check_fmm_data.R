@@ -1,9 +1,10 @@
 #' Check data readiness for factor mixture modeling
 #'
 #' Validates a data frame and a set of indicator variables before model
-#' fitting: existence, numeric type, non-zero variance, missingness, and
-#' sample size. Hard violations raise errors; softer concerns are collected
-#' as notes and emitted as warnings.
+#' fitting: existence, name validity (letters, digits, and underscores only,
+#' starting with a letter -- spaces and dots break estimation), numeric type,
+#' non-zero variance, missingness, and sample size. Hard violations raise
+#' errors; softer concerns are collected as notes and emitted as warnings.
 #'
 #' @param data A data frame containing the indicator variables.
 #' @param indicators Character vector of at least two indicator column names.
@@ -36,6 +37,7 @@ check_fmm_data <- function(data, indicators, min_n = 100L, allow_missing = TRUE)
     stop("Indicator(s) not found in `data`: ",
          paste(missing_cols, collapse = ", "), call. = FALSE)
   }
+  assert_indicator_names(indicators)
   x <- data[indicators]
   not_num <- indicators[!vapply(x, is.numeric, logical(1))]
   if (length(not_num)) {
