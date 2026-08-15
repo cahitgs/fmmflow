@@ -76,8 +76,3 @@ See the vignette for the full worked analysis:
 (equivalent to Mplus `G BY y1* ...; G@1; [G@0];` with class-specific
 intercepts and residual variances). `fma` with `residuals = "equal"`
 equals `fmm3`.
-
-## Roadmap
-
-* Covariates/distal outcomes (three-step / BCH corrections).
-* Multiple-group (KNOWNCLASS-style) profile similarity analysis.
