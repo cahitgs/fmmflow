@@ -1,0 +1,6 @@
+Mplus outputs read: 384 (terminated normally: 378, did not terminate: 6)
+rows of MODEL RESULTS read: 17384
+compared with the R reader: 6528 scalar values, 17384 parameter rows
+compared with results/grid.csv: 576 values
+
+All checks passed.

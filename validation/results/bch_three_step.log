@@ -1,0 +1,143 @@
+Uyarı mesajları:
+package 'OpenMx' was built under R version 4.6.2 
+Loglikelihood: fmmflow -4845.766 | Mplus -4845.766 (BCH run), -4845.766 (R3STEP run)
+
+fmmflow, classification probabilities D (rows: latent class; columns: assigned):
+        assigned
+latent   class1 class2 class3
+  class1  0.754  0.244  0.002
+  class2  0.047  0.762  0.191
+  class3  0.001  0.107  0.893
+
+Mplus:
+Classification Probabilities for the Most Likely Latent Class Membership (Column)
+by Latent Class (Row)
+
+           1        2        3
+
+    1   0.754    0.002    0.244
+    2   0.001    0.893    0.107
+    3   0.047    0.191    0.762
+
+
+fmmflow, logits:
+        assigned
+latent   class1 class2 class3
+  class1  5.904  4.777      0
+  class2 -1.394  1.383      0
+  class3 -7.407 -2.126      0
+
+Mplus:
+Logits for the Classification Probabilities for the Most Likely Latent Class Membership (Column)
+by Latent Class (Row)
+
+              1        2        3
+
+    1      1.127   -4.777    0.000
+    2     -5.281    2.126    0.000
+    3     -2.777   -1.383    0.000
+
+
+--- distal outcome z, BCH ---
+fmmflow (class means and standard errors, reported class order):
+     class1 class2 class3
+mean  1.493  0.439  0.004
+se    0.137  0.086  0.062
+fmmflow class proportions: 0.127 0.349 0.524 
+
+Mplus:
+EQUALITY TESTS OF MEANS/PROBABILITIES ACROSS CLASSES
+
+Z
+
+   NUMBER OF DELETED OBSERVATIONS FOR THE AUXILIARY VARIABLE:  0
+   NUMBER OF OBSERVATIONS USED FOR THE AUXILIARY VARIABLE:  800
+
+                          Mean       S.E.
+
+  Class 1                1.493      0.137
+  Class 2                0.004      0.062
+  Class 3                0.439      0.086
+
+                    Chi-Square     P-Value   Degrees of Freedom
+
+  Overall test         107.656      0.000        2
+  Class 1 vs. 2        101.866      0.000        1
+  Class 1 vs. 3         34.258      0.000        1
+  Class 2 vs. 3         12.751      0.000        1
+
+Mplus saved file: 800 rows, 11 columns
+BCH weights, case by case: largest absolute difference 0.0005 over 800 cases and 3 classes (Mplus prints three decimals); Mplus classes 1, 3, 2 are fmmflow classes 1, 2, 3
+
+--- covariate x, three-step ---
+fmmflow (reference: reported class 3):
+            estimate    se
+intercept.1   -1.816 0.195
+x.1           -0.960 0.180
+intercept.2   -0.528 0.136
+x.2            0.575 0.154
+
+Mplus:
+CATEGORICAL LATENT VARIABLE MULTINOMIAL LOGISTIC REGRESSIONS USING
+THE 3-STEP (FIXED LOGITS) PROCEDURE
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+ C#1        ON
+    X                 -1.536      0.241     -6.370      0.000
+
+ C#2        ON
+    X                 -0.575      0.159     -3.630      0.000
+
+ Intercepts
+    C#1               -1.287      0.237     -5.426      0.000
+    C#2                0.528      0.140      3.766      0.000
+
+Parameterization using Reference Class 1
+
+ C#2        ON
+    X                  0.960      0.177      5.412      0.000
+
+ C#3        ON
+    X                  1.536      0.241      6.370      0.000
+
+ Intercepts
+    C#2                1.816      0.193      9.417      0.000
+    C#3                1.287      0.237      5.426      0.000
+
+Parameterization using Reference Class 2
+
+ C#1        ON
+    X                 -0.960      0.177     -5.412      0.000
+
+ C#3        ON
+    X                  0.575      0.159      3.630      0.000
+
+ Intercepts
+    C#1               -1.816      0.193     -9.417      0.000
+    C#3               -0.528      0.140     -3.766      0.000
+
+
+
+Mplus final class counts (to match class numbers):
+FINAL CLASS COUNTS AND PROPORTIONS FOR THE LATENT CLASSES
+BASED ON THE ESTIMATED MODEL
+
+    Latent
+   Classes
+
+       1        101.55546          0.12694
+       2        419.41982          0.52427
+       3        279.02472          0.34878
+
+
+Largest absolute differences between fmmflow and Mplus:
+                     quantity values_compared max_abs_difference
+                loglikelihood               1           0.000000
+ classification probabilities               9           0.000458
+                  BCH weights            2400           0.000493
+              BCH class means               3           0.000221
+          BCH standard errors               3           0.000306
+      three-step coefficients               4           0.000467
+   three-step standard errors               4           0.004959

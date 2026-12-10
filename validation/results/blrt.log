@@ -1,0 +1,31 @@
+Mplus TECH14: 23 tests, 23 of them run now, in 10.0 min
+fmmflow blrt(): 23 tests in 160.1 min
+Uyarı mesajları:
+package 'OpenMx' was built under R version 4.6.2 
+ condition model residuals k T_mplus T_fmmflow   d_T p_mplus p_fmmflow p_lower p_upper same_decision draws_mplus at_risk_mplus n_nonreplicated n_inadmissible refit_gain_max T_boot_max observed_replicated observed_admissible
+      easy  fmm3     equal 2 1091.28   1091.28 0.000  0.0000      0.01    0.01    0.01          TRUE         100             0              23              1      1.377e+01      25.29                TRUE                TRUE
+      easy  fmm3     equal 3 1678.81   1678.80 0.000  0.0000      0.01    0.01    0.01          TRUE         100             0              18              0      6.294e+00      23.29                TRUE                TRUE
+      easy  fmm3     equal 4   14.06     14.06 0.000  0.5100      0.61    0.61    0.73          TRUE         100             0              32              0      4.485e+00      27.08                TRUE                TRUE
+  moderate  fmm3     equal 2  578.74    578.74 0.000  0.0000      0.01    0.01    0.01          TRUE         100             0              19              0      3.710e+00      30.59                TRUE                TRUE
+  moderate  fmm3     equal 3   52.96     52.96 0.000  0.0000      0.01    0.01    0.01          TRUE         100             0              14              0      6.725e+00      25.63                TRUE                TRUE
+  moderate  fmm3     equal 4   21.85     21.85 0.000  0.0700      0.09    0.09    0.10          TRUE         100             0              29              0      3.035e+00      33.42                TRUE                TRUE
+   missing  fmm3     equal 2  489.94    489.94 0.000  0.0000      0.01    0.01    0.01          TRUE         100             0              26              0      4.778e+00      23.59                TRUE                TRUE
+   missing  fmm3     equal 3   44.30     44.30 0.000  0.0000      0.01    0.01    0.01          TRUE         100             0              21              0      1.407e+00      23.29                TRUE                TRUE
+   missing  fmm3     equal 4   19.36     19.36 0.000  0.0800      0.16    0.16    0.18          TRUE         100             0              27              0      2.115e+00      25.45                TRUE                TRUE
+ nonnormal  fmm3     equal 2  610.75    610.75 0.000  0.0000      0.01    0.01    0.01          TRUE         100             0              13              0      3.816e+00      29.90                TRUE                TRUE
+ nonnormal  fmm3     equal 3   97.34     97.34 0.000  0.0000      0.01    0.01    0.01          TRUE         100             0              14              0      6.727e+00      31.07                TRUE                TRUE
+ nonnormal  fmm3     equal 4   96.65     96.65 0.000  0.0000      0.01    0.01    0.01          TRUE          98            74              30              0      2.983e+00      26.13                TRUE                TRUE
+      easy   fma   varying 2 1235.69   1235.69 0.000  0.0000      0.01    0.01    0.01          TRUE         100            54              78             79      2.948e+01      61.48                TRUE                TRUE
+      easy   fma   varying 3 1555.74   1555.74 0.000  0.0000      0.01    0.01    0.01          TRUE         100            67              87             86      3.021e+01      58.28                TRUE                TRUE
+      easy   fma   varying 4   34.96     39.81 4.852  0.5200      0.87    0.87    0.97          TRUE         100             0              90             86      2.273e+01      57.62               FALSE               FALSE
+  moderate   fma   varying 2  587.49    587.49 0.000  0.0000      0.01    0.01    0.01          TRUE         100            84              84             85      2.522e+01      56.34                TRUE                TRUE
+  moderate   fma   varying 3   58.83     58.83 0.000  0.0400      0.01    0.01    0.89          TRUE         100            72              91             89      2.194e+01      58.76                TRUE                TRUE
+  moderate   fma   varying 4      NA     43.41    NA      NA      0.42    0.42    0.92            NA          NA             0              91             85      2.392e+01      57.32               FALSE               FALSE
+   varying  fmm4     equal 2 1100.76   1100.76 0.000  0.0000      0.01    0.01    0.01          TRUE         100             0              31              0      1.017e+01      37.62                TRUE                TRUE
+   varying  fmm4     equal 3  139.47    139.47 0.000  0.0000      0.01    0.01    0.01          TRUE         100             0              56              0      6.974e+00      40.66                TRUE                TRUE
+   varying  fmm4     equal 4   55.13     55.13 0.000  0.0000      0.01    0.01    0.01          TRUE         100            76              47              0      4.474e+00      42.57                TRUE                TRUE
+    factor  fmm1     equal 2  105.89    105.89 0.000  0.0000      0.01    0.01    0.01          TRUE         100             0               1              7      2.782e-08      11.16                TRUE                TRUE
+    factor  fmm1     equal 3   11.51     11.51 0.000  0.0132      0.01    0.01    0.01          TRUE          76             0               3              8      1.173e-02      10.74                TRUE                TRUE
+
+Tests: 23; Mplus gave a statistic for 22; both observed solutions proper in fmmflow: 21.
+Among those 21: observed statistic identical to three decimals in 21; same decision at the .05 level in 21.

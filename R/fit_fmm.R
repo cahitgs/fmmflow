@@ -12,6 +12,13 @@
 #' @param verbose Print progress messages.
 #' @param progress Optional callback `function(step, total, label)`, called
 #'   before each model is fitted (a hook for interactive front ends).
+#' @param nested If `TRUE` (default), the search for the k-class model also
+#'   starts next to the (k - 1)-class solution whenever that model is part
+#'   of the same run (see `nest_from` in [fit_fmm_single()]). Set to
+#'   `FALSE` to fit every class count independently of the others.
+#' @param hessian If `FALSE`, no standard errors are computed (see
+#'   [fit_fmm_single()]); for runs in which only the loglikelihoods are
+#'   needed, such as simulations.
 #'
 #' @return An object of class `fmmflow_run` with elements `fits` (named list
 #'   `"k1"`, `"k2"`, ... of `fmmflow_fit` objects), `table` (the
@@ -34,7 +41,8 @@ fit_fmm <- function(data, indicators, classes = 1:5,
                     sort_classes = c("intercept", "size", "none"),
                     na_action = c("fiml", "listwise"),
                     optimizer = c("CSOLNP", "SLSQP", "NPSOL"),
-                    verbose = TRUE, progress = NULL) {
+                    verbose = TRUE, progress = NULL, nested = TRUE,
+                    hessian = TRUE) {
   model <- match.arg(model)
   residuals <- match.arg(residuals)
   sort_classes <- match.arg(sort_classes)
@@ -63,7 +71,9 @@ fit_fmm <- function(data, indicators, classes = 1:5,
       fit_fmm_single(data, indicators, k = k, model = model,
                      residuals = residuals, starts = starts,
                      sort_by = sort_classes, na_action = na_action,
-                     optimizer = optimizer, verbose = FALSE),
+                     optimizer = optimizer, verbose = FALSE,
+                     nest_from = if (nested) fits[[paste0("k", k - 1L)]],
+                     hessian = hessian),
       error = function(e) {
         warning("k = ", k, " failed: ", conditionMessage(e), call. = FALSE)
         NULL

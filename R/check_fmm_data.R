@@ -1,10 +1,13 @@
 #' Check data readiness for factor mixture modeling
 #'
 #' Validates a data frame and a set of indicator variables before model
-#' fitting: existence, name validity (letters, digits, and underscores only,
-#' starting with a letter -- spaces and dots break estimation), numeric type,
-#' non-zero variance, missingness, and sample size. Hard violations raise
-#' errors; softer concerns are collected as notes and emitted as warnings.
+#' fitting: existence, numeric type, non-zero variance, missingness, and
+#' sample size. Hard violations raise errors; softer concerns are collected
+#' as notes and emitted as warnings.
+#'
+#' Any column name is accepted for an indicator, including names with dots
+#' or spaces: models are fitted under internal variable names and reported
+#' under the names given here.
 #'
 #' @param data A data frame containing the indicator variables.
 #' @param indicators Character vector of at least two indicator column names.
@@ -82,13 +85,6 @@ check_fmm_data <- function(data, indicators, min_n = 100L, allow_missing = TRUE)
                              "(treated as continuous by fmmflow): ",
                              paste(cat_like, collapse = ", "), "."))
   }
-  bad_suffix <- indicators[grepl("_c[0-9]+$", indicators)]
-  if (length(bad_suffix)) {
-    notes <- c(notes, paste0("Indicator name(s) ending in '_c<digits>' can be ",
-                             "confused with class-specific parameter labels: ",
-                             paste(bad_suffix, collapse = ", "), "."))
-  }
-
   for (msg in notes) warning(msg, call. = FALSE)
 
   indicator_summary <- data.frame(

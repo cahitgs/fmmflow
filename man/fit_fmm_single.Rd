@@ -14,7 +14,10 @@ fit_fmm_single(
   sort_by = c("intercept", "size", "none"),
   na_action = c("fiml", "listwise"),
   optimizer = c("CSOLNP", "SLSQP", "NPSOL"),
-  verbose = FALSE
+  verbose = FALSE,
+  nest_from = NULL,
+  init = NULL,
+  hessian = TRUE
 )
 }
 \arguments{
@@ -42,22 +45,133 @@ label switching), by descending size (\code{"size"}), or as fitted
 \item{optimizer}{OpenMx optimizer to use.}
 
 \item{verbose}{Print progress messages.}
+
+\item{nest_from}{Optional \code{fmmflow_fit} of the same preset with \code{k - 1}
+classes. When given, the search also starts from that solution with
+each of its classes split in two (see Details). \code{\link[=fit_fmm]{fit_fmm()}} passes it
+automatically when consecutive class counts are fitted.}
+
+\item{init}{Optional list of additional starting-value vectors, named by
+the model's internal parameter labels. For use by \code{\link[=blrt]{blrt()}}.}
+
+\item{hessian}{If \code{FALSE}, the final pass optimizes without computing the
+Hessian: the loglikelihood, estimates, and classification are as
+usual, but there are no standard errors, and admissibility is judged
+without the information matrix. \code{\link[=blrt]{blrt()}} uses this for its bootstrap
+refits, which need the loglikelihood only.}
 }
 \value{
 An object of class \code{fmmflow_fit}. Key elements: \code{mxmodel} (the
 fitted MxModel), \code{loglik}, \code{npar}, \code{indices} (named vector of fit
-measures), \code{weights} (class proportions), \code{posterior}, \code{assignment},
+measures), \code{weights} (class proportions), \code{class_counts} (observations
+per class under modal assignment), \code{posterior}, \code{assignment},
 \code{estimates} (tidy parameter table with standard errors), \code{mu}/\code{sigma}
 (model-implied moments per class), \code{starts_log}, \code{best_ll_replications},
-and \code{status}. All reported quantities use the sorted class order;
-\code{mxmodel} keeps the raw estimation order (\code{class_order} maps between
-them).
+\code{status}, \code{diagnostics}, \code{vcov}, and \code{scaling}. All reported quantities
+use the sorted
+class order and the indicator names given in \code{indicators}; parameter
+labels in \code{estimates} carry the reported class number. \code{mxmodel} keeps
+the raw estimation order (\code{class_order} maps between them) and the
+internal variable names \code{v1}, \code{v2}, ... under which the model is
+fitted, so that any column name can be used for an indicator.
+
+\code{status} separates three questions. \code{converged}: the final optimizer
+pass ended with OpenMx status 0 or 1 (\code{reason} gives the status in
+words) and the reported point passes a first-order check with the
+analytic gradient (see Details). \code{replicated}: at least
+\code{starts$min_reps} random final-stage starts reached the best
+loglikelihood. \code{admissible}: the solution is a proper interior one,
+with no variance parameter at its lower bound, members in every class,
+and a positive-definite information matrix. \code{diagnostics} holds the
+evidence: the parameters at a bound, the largest absolute gradient
+(loglikelihood scale, parameters at a bound excluded), \code{ll_gain} (the
+amount by which a Newton step would raise the loglikelihood), whether
+the observed information matrix is positive definite, its condition
+number (the ratio of its largest to its smallest eigenvalue), and
+\code{scores_pd} (whether the outer-product matrix of the scores is
+nonsingular; see Details). A very large condition number means that
+some parameters are barely identified; it is noted when it exceeds one
+million. A model whose estimation stopped with an error returns no
+object at all.
 }
 \description{
 Fits a single (preset, k) combination using a two-stage random-starts
 driver: \code{starts$n_initial} perturbed starting-value sets are run cheaply,
 the best \code{starts$n_final} are polished to full convergence, and standard
 errors are computed once for the winner. See \code{\link[=fmm_starts]{fmm_starts()}}.
+}
+\details{
+Which solution is reported. The reported solution is the final-stage
+start with the highest loglikelihood, whatever the status of its run;
+among starts that reach that value (within \code{starts$ll_tol}), one whose
+run converged is preferred. The final pass starts the optimizer at that
+solution. Convergence, replication, and admissibility are then judged
+separately (see the value section); none of them enters the choice of
+the solution.
+
+Convergence. The optimizer differentiates the loglikelihood numerically,
+so its status code is checked against the gradient computed in closed
+form. With gradient \code{g} and observed information \code{A}, one Newton step
+from the reported point would raise the loglikelihood by about
+\verb{g' inv(A) g / 2} (parameters at a bound left out). The pass counts as
+converged when its status is 0 or 1 and this gain is below
+\code{starts$ll_tol / 2}, the tolerance used for replication in
+loglikelihood units. A pass that fails either test is repeated from its
+end point, at most twice (\code{try_hard} in \code{\link[=fmm_starts]{fmm_starts()}}), and the result
+of the last pass is the one reported. Without the information matrix
+(\code{hessian = FALSE}, or a matrix that is not positive definite) the
+status code alone decides.
+
+Replication. The final stage runs the best \code{starts$n_final} random
+starts to convergence, and the replication count is the number of them
+that end at the best loglikelihood. Starts that are not random (those
+placed next to the solution of the smaller model, see below, and those
+supplied through \code{init}) are run in addition; they can supply the
+reported solution, but they are not counted, because they are not
+independent attempts.
+
+Standard errors. \code{estimates} holds two columns. \code{se} is the
+maximum-likelihood standard error, from the inverse of the observed
+information matrix. That matrix is obtained by differentiating the
+gradient of the loglikelihood numerically; the gradient itself, and the
+casewise scores it is the sum of, are computed in closed form.
+\code{se_robust} is the robust (sandwich) standard error, which combines the
+information matrix with the outer products of the casewise scores; it is
+the estimator reported by Mplus under \code{ESTIMATOR = MLR}. The two share
+the same point estimates and loglikelihood. The sandwich corrects the
+standard errors for a model that does not hold exactly; it does not
+correct the estimates, so it does not make the analysis robust to
+within-class distributions that are far from normal. \code{scaling} is the
+scaling correction factor of the loglikelihood, 1 under correct
+specification. Both covariance matrices are available through \code{vcov()},
+in the order of \code{coef()}. Neither is trustworthy when the solution is
+not admissible, in particular when a parameter is at a bound. When a
+class has too few members to estimate its own parameters, the
+outer-product matrix of the scores is singular and the sandwich gives
+standard errors of zero for that class. \code{diagnostics$scores_pd} is then
+\code{FALSE}, a note says so, and a robust standard error of zero is reported
+as missing (Mplus warns of the same condition).
+
+Nested starts. A k-class model contains the (k - 1)-class solution on
+the boundary of its parameter space. With \code{nest_from}, the search
+therefore includes starts placed next to that solution: each class of
+the smaller model is split into two halves, once separated in level and
+once in shape (for \code{fmm1} and \code{fmm2}, along the factor). These starts
+are added to the \code{starts$n_initial} random ones and are marked
+\code{"nested"} in \code{starts_log}; no random numbers are drawn for them.
+
+Identification. The scale of the factor is set by fixing its variance to
+1 (in class 1 only for \code{fmm2}, whose other classes have free factor
+variances); its location is set by fixing the factor mean to 0 in every
+class when intercepts are class-specific, and in class 1 when they are
+invariant (\code{fmm1}, \code{fmm2}). The sign of the factor is not identified by
+these constraints: the reported orientation is the one in which the
+loadings sum to a positive number, fixed after the search and before the
+final pass (class by class for \code{fmm4}). Equality across classes is
+imposed by giving the parameters concerned one shared label, so they are
+a single free parameter. Residual variances are bounded below at 1e-4
+and free factor variances at 1e-6; an estimate at a bound makes the
+solution inadmissible.
 }
 \examples{
 \donttest{

@@ -1,0 +1,3 @@
+Mplus: 384 models, 0 run now and 384 read from existing output, 0.0 min
+fmmflow: 192 models in 11.6 min (200/20 starts, 8 processes)
+Saved validation/results/grid_raw.rds; run validation/21_grid_report.R next.

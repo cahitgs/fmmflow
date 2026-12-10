@@ -12,8 +12,12 @@ simulate_fmm(
     3.2, 4.2, 5.4, 5.6)),
   resid_sd = c(0.5, 0.55, 0.5, 0.55, 0.5, 0.55),
   factor_sd = 1,
+  factor_mean = 0,
+  missing = 0,
+  rdist = stats::rnorm,
   seed = NULL,
-  return_class = TRUE
+  return_class = TRUE,
+  class = NULL
 )
 }
 \arguments{
@@ -21,38 +25,80 @@ simulate_fmm(
 
 \item{props}{Numeric vector of class proportions (must sum to 1).}
 
-\item{loadings}{Numeric vector of common-factor loadings, one per indicator.}
+\item{loadings}{Common-factor loadings: a numeric vector with one value
+per indicator (equal across classes), or a matrix with one row per
+class.}
 
 \item{intercepts}{Numeric matrix of class-specific indicator intercepts,
-\code{length(props)} rows and \code{length(loadings)} columns.}
+\code{length(props)} rows and one column per indicator. A vector is taken as
+intercepts that are equal across classes.}
 
-\item{resid_sd}{Numeric vector of residual standard deviations, one per
-indicator.}
+\item{resid_sd}{Residual standard deviations: a numeric vector with one
+value per indicator (equal across classes), or a matrix with one row
+per class.}
 
-\item{factor_sd}{Standard deviation of the common factor.}
+\item{factor_sd}{Standard deviation of the common factor: one value, or
+one value per class.}
+
+\item{factor_mean}{Mean of the common factor: one value, or one value per
+class.}
+
+\item{missing}{Proportion of indicator values deleted completely at
+random: one value, or one value per indicator. A row is never left
+without any observed indicator.}
+
+\item{rdist}{Function of one argument \code{n} returning \code{n} independent draws
+with mean 0 and variance 1, used for the factor and for the residuals.
+The default is the standard normal; for example
+\code{function(n) (stats::rchisq(n, 4) - 4) / sqrt(8)} gives skewed
+within-class distributions.}
 
 \item{seed}{Optional integer passed to \code{\link[=set.seed]{set.seed()}} for reproducibility.}
 
 \item{return_class}{If \code{TRUE} (default) the returned data frame includes the
 true class membership in a \code{class} column.}
+
+\item{class}{Optional integer vector of length \code{n} giving the class of
+every observation. When supplied, classes are not drawn from \code{props};
+this is the way to let class membership depend on something else, for
+example a covariate.}
 }
 \value{
 A data frame with columns \code{id}, \code{y1} ... \code{yJ}, and optionally
-\code{class} (the true generating class).
+\code{class} (the true generating class). The population parameters, in the
+class-by-indicator form in which they were used, are attached as the
+attribute \code{"population"}.
 }
 \description{
-Generates data from a population factor mixture model in which
-\code{y_ij = intercepts[c_i, j] + loadings[j] * F_i + resid_sd[j] * e_ij},
-with \code{F_i ~ N(0, factor_sd^2)}, \code{e_ij ~ N(0, 1)}, and latent class
-\code{c_i} drawn with probabilities \code{props}. The defaults reproduce the
-population used by the packaged \link{fmm_sim} dataset: three latent
-profiles with \emph{crossing} intercept shapes plus one common factor, the
-textbook scenario in which a plain latent profile analysis confounds
-the shared level with profile shape while a factor mixture model
-separates them.
+Generates data from a population factor mixture model in which, for an
+observation \code{i} in latent class \code{c},
+\code{y_ij = intercepts[c, j] + loadings[c, j] * F_i + resid_sd[c, j] * e_ij},
+with \code{F_i = factor_mean[c] + factor_sd[c] * z_i}, and \code{z_i} and \code{e_ij}
+independent draws with mean 0 and variance 1 (standard normal by
+default). The latent class is drawn with probabilities \code{props}.
+}
+\details{
+The defaults reproduce the population used by the packaged \link{fmm_sim}
+dataset: three latent profiles with \emph{crossing} intercept shapes plus one
+common factor. A latent profile analysis of such data needs additional
+classes to reproduce the covariance that the factor produces within
+classes; a factor mixture model has the factor for that. The population
+is of the \code{fma}/\code{fmm3} type (class-specific intercepts, everything else
+equal across classes).
+The other presets have their own populations, reached through the
+class-specific forms of the arguments: class-specific \code{loadings} and
+\code{resid_sd} (\code{fmm4}, or \code{fma} with class-varying residual variances), or
+equal intercepts with class-specific \code{factor_mean} and \code{factor_sd}
+(\code{fmm1}, \code{fmm2}).
 }
 \examples{
 d <- simulate_fmm(n = 300, seed = 1)
 head(d)
 table(d$class)
+
+# classes that differ only in how much of the factor they have
+sev <- simulate_fmm(n = 300, props = c(0.6, 0.4),
+                    intercepts = rep(3, 6),
+                    factor_mean = c(0, 1.5), seed = 1)
+attr(sev, "population")$factor_mean
 }

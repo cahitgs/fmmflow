@@ -30,6 +30,24 @@ test_that("FMA k = 3 reproduces the Mplus gold standard", {
   }, numeric(6)))
   expect_true(all(abs(nu_mat - ref$intercepts_sorted) < 0.05))
 
+  # robust (sandwich) standard errors reproduce Mplus MLR: compare the
+  # Est./S.E. ratios of the loadings, which Mplus prints to three decimals,
+  # and the scaling correction factor of the loglikelihood
+  lam_all <- fit$estimates[fit$estimates$matrix == "lambda", ]
+  lam_all <- lam_all[match(ind, lam_all$indicator), ]
+  z_robust <- lam_all$estimate / lam_all$se_robust
+  expect_true(all(abs(z_robust - ref$loadings_z_mlr) < 0.002))
+  expect_equal(fit$scaling, ref$scaling, tolerance = 1e-4)
+  # the maximum-likelihood standard errors are a different quantity ...
+  expect_true(any(abs(lam_all$estimate / lam_all$se - ref$loadings_z_mlr) > 0.1))
+  # ... and are the ones OpenMx itself reports
+  expect_equal(unname(sqrt(diag(vcov(fit)))), unname(fit$estimates$se[
+    match(rownames(vcov(fit)), fit$estimates$label)]), tolerance = 1e-8)
+  expect_equal(unname(sqrt(diag(vcov(fit, type = "robust")))),
+               unname(fit$estimates$se_robust[
+                 match(rownames(vcov(fit)), fit$estimates$label)]),
+               tolerance = 1e-10)
+
   # classification recovers the generating classes almost perfectly
   agree <- table(dat$trueclass, fit$assignment)
   expect_gt(sum(apply(agree, 1, max)) / nrow(dat), 0.98)

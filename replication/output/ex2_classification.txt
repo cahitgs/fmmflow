@@ -1,0 +1,55 @@
+Reported class that corresponds to generating class 1, 2, 3: 3 2 1 
+
+Assignment against the generating classes:
+    assigned
+true   1   2   3
+   1   1  55 379
+   2  11 183  49
+   3  78  44   0
+
+Share assigned to the class that corresponds to their generating class: 0.8 
+
+Classification error (rows: latent class, columns: assigned class):
+        assigned
+latent   class1 class2 class3
+  class1  0.754  0.244  0.002
+  class2  0.047  0.762  0.191
+  class3  0.001  0.107  0.893
+
+Logits of the classification probabilities:
+        assigned
+latent   class1 class2 class3
+  class1  5.904  4.777      0
+  class2 -1.394  1.383      0
+  class3 -7.407 -2.126      0
+
+Shape and level of the class differences:
+Between-class differences in the implied mean profiles (z units), split along the factor direction:
+  level: 3.3%   shape: 96.7%
+
+Level score of each class (z units along the direction):
+class1 class2 class3 
+ -0.01   0.21  -0.14 
+
+Shape: what remains of each class profile after removing its level:
+          y1    y2    y3    y4    y5    y6
+class1 -0.77 -0.81 -0.35  0.31  0.84  0.95
+class2 -0.26 -0.20 -0.01  0.11  0.11  0.29
+class3  0.36  0.33  0.09 -0.15 -0.28 -0.43
+
+Two- against three-class solution:
+Profile distance between classes (rows: first model, columns: second;
+root mean squared difference of implied means, in within-class SD units):
+        b
+a        class1 class2 class3
+  class1   0.26   0.33   0.87
+  class2   1.01   0.46   0.10
+
+Closest class of the second model, for each class of the first: 1, 3
+Closest class of the first model, for each class of the second: 1, 1, 2
+
+Modal assignments (rows: first model, columns: second):
+   b
+a     1   2   3
+  1  90 145   0
+  2   0 137 428

@@ -20,22 +20,25 @@ library(fmmflow)
 ## Why factor mixture models?
 
 Latent profile analysis (LPA) assumes that all covariation between
-indicators is explained by class membership. When a *common factor* also
-runs through the indicators (a general response tendency, a shared method
-effect, a `g`-like dimension), a plain LPA confounds that shared level with
-profile shape: it needs extra spurious classes to soak up the factor
-variance. A factor mixture model (FMM) adds the common factor, which
-absorbs the shared level and reduces LPA's tendency to approximate a
-continuous dimension with extra classes (Clark et al., 2013; Morin &
-Marsh, 2015; Morin et al., 2016; Morin & Litalien, 2019). The resulting
-classes *may* then describe shape -- but class-varying intercepts can
-also carry level differences, so whether classes reflect shape, level,
-or both must still be judged from the model-implied profiles.
+indicators is explained by class membership. When a continuous dimension
+also runs through the indicators (a general response tendency, a shared
+method effect, a broad trait), an LPA can reproduce the resulting
+covariance only by adding classes. A factor mixture model (FMM) adds a
+common factor within classes, so that classes are no longer needed for
+that purpose (Clark et al., 2013; Morin & Marsh, 2015; Morin et al., 2016;
+Morin & Litalien, 2019).
 
-The packaged `fmm_sim` dataset (see `?fmm_sim`) is simulated from exactly
-this scenario: three classes with *crossing* intercept profiles plus one
-common factor. We know the truth, so we can watch each step of the
-workflow do its job.
+The factor does not decide what the classes are. Classes whose intercepts
+are free can differ in profile shape, in overall level, or in both, so
+whether the classes of a fitted model differ in shape has to be read from
+that model, and whether they are types is a question for theory and for
+replication in new data.
+
+The packaged `fmm_sim` data set (see `?fmm_sim`) is simulated from three
+classes with *crossing* intercept profiles and one common factor. The
+truth is known, so every step can be checked against it. A second data
+set, `fmm_sim2`, is a harder case (overlapping classes of unequal size,
+missing values, a covariate, and a distal outcome); see `?fmm_sim2`.
 
 ```{r}
 head(fmm_sim)
@@ -50,32 +53,66 @@ check_fmm_data(fmm_sim, ind)
 
 ## Step 2 - enumerate classes under LPA and FMA
 
-`fit_fmm()` fits one preset across a range of class counts with
-Mplus-style multiple random starts. `?fmm_presets` documents the
-parameterizations. For a real analysis, use more starts (for example
-`fmm_starts(60, 15)`) -- the small numbers here keep the vignette fast.
+`fit_fmm()` fits one preset across a range of class counts. Every model
+is estimated from many sets of starting values (`fmm_starts()`): each set
+is run for a while by the EM algorithm, the best are run to convergence,
+and the optimizer of 'OpenMx' produces the final estimates. The budget
+below is a small one that keeps the vignette fast; for a report, use more
+starts (for example `fmm_starts(200, 20)`) and check the result as shown.
 
 ```{r, message = FALSE, warning = FALSE}
-st <- fmm_starts(n_initial = 6, n_final = 2, seed = 1)
-lpa_run <- fit_fmm(fmm_sim, ind, classes = 1:3, model = "lpa",
+st <- fmm_starts(n_initial = 50, n_final = 5, seed = 1)
+lpa_run <- fit_fmm(fmm_sim, ind, classes = 1:4, model = "lpa",
                    starts = st, verbose = FALSE)
-fma_run <- fit_fmm(fmm_sim, ind, classes = 1:3, model = "fma",
+fma_run <- fit_fmm(fmm_sim, ind, classes = 1:4, model = "fma",
                    starts = st, verbose = FALSE)
 ```
 
 ```{r}
-fit_table(list(lpa_run, fma_run), digits = 1)
+tab <- fit_table(list(lpa_run, fma_run), digits = 1)
+tab[c("model", "k", "npar", "LL", "BIC", "entropy", "smallest_class_n",
+      "best_ll_reps", "converged", "replicated", "admissible")]
 ```
 
-The factor mixture rows dominate every criterion at the same `k`: the
-common factor is real, and LPA pays for ignoring it. Two diagnostics you
-should always read alongside the table: `best_ll_reps` (did the best
-loglikelihood replicate? if 1, raise the starts) and
-`smallest_class_pct` (tiny classes are a red flag).
+Three columns say whether a row may be interpreted at all, and they are
+separate questions:
+
+* `converged`: the final optimizer pass ended with a converged status,
+  and the analytic gradient confirms that the reported point is a
+  stationary point of the loglikelihood.
+* `replicated`: the best loglikelihood was reached by at least three
+  random final-stage starts (`best_ll_reps`). If not, raise the starts.
+* `admissible`: the solution is a proper one, with no variance at its
+  lower bound, members in every class, and a positive-definite
+  information matrix.
+
+The LPA keeps improving as classes are added, and all of its solutions
+are stable. The FMA has its lowest BIC at three classes. Its four-class
+solution isolates a single observation in a class whose residual
+variances are at their bound, and its flags are down. With class-specific
+residual variances the likelihood of a mixture is unbounded; when a model
+has more classes than the data support, the search ends at the bound of
+the variances instead of at a proper solution, and such a row says
+nothing about the number of classes.
+
+That the FMA fits better than the LPA shows that a model with covariance
+within classes describes the data better. It does not show why. Three
+further models make the follow-up checks: the one-class factor model
+(are classes needed at all?), `fmm1` (do the classes differ in anything
+but level?), and `fmm3`, the FMA with residual variances held equal
+across classes (are class-specific variances needed?).
+
+```{r, message = FALSE, warning = FALSE}
+fmm1_run <- fit_fmm(fmm_sim, ind, classes = 1:3, model = "fmm1",
+                    starts = st, verbose = FALSE)
+fmm3_run <- fit_fmm(fmm_sim, ind, classes = 1:4, model = "fmm3",
+                    starts = st, verbose = FALSE)
+fit_table(list(fmm1_run, fmm3_run), digits = 1)[
+  c("model", "k", "npar", "LL", "BIC", "best_ll_reps", "replicated", "admissible")]
+```
 
 ```{r}
 plot_ic(fma_run)
-plot_entropy(fma_run)
 ```
 
 ## Step 3 - inspect the retained model
@@ -87,17 +124,36 @@ best
 
 ```{r}
 plot_profiles(best)
-plot_profiles(best, standardized = TRUE)
 ```
 
-The crossing shapes are the generating profiles; compare with
-`?fmm_sim`. The full parameter table with standard errors:
+`summary()` adds the diagnostics behind the flags and the parameter table
+with two standard errors: the maximum-likelihood one (`se`) and a robust,
+sandwich one (`se_robust`), the estimator that Mplus reports under
+`ESTIMATOR = MLR`.
 
 ```{r}
-head(coef(best, type = "tidy"), 12)
+head(coef(best, type = "tidy"), 8)
 ```
 
-## Step 4 - classification and export
+Classes are reported in a fixed order, by the model-implied mean of the
+first indicator, so the numbering within one fitted model does not depend
+on the seed. It says nothing about another model: between two class
+counts a profile can split, merge, or change rank. `compare_classes()`
+lays out how the classes of two solutions correspond.
+
+```{r}
+compare_classes(fma_run$fits$k2, best)
+```
+
+How much of the difference between the classes is level, and how much is
+shape, can be put in numbers. This describes a fitted solution; it is not
+a test.
+
+```{r}
+shape_level(best)
+```
+
+## Step 4 - classification, and what to do with it
 
 ```{r}
 aug <- fmm_augment(best)
@@ -105,37 +161,66 @@ head(aug[, c("y1", "y6", ".class", ".prob_max")])
 table(true = fmm_sim$class, assigned = classify(best))
 ```
 
-`fmm_augment()` is the bridge to downstream analyses (predictors and
-outcomes of membership). Note that treating modal assignments as known
-classes ignores classification error; with entropy near 1 this is benign,
-otherwise consider three-step corrections.
+Treating modal classes as observed groups ignores classification error.
+The analyses that correct for it, the three-step approach and the BCH
+method, do not take posterior probabilities as their input but the
+probabilities of being assigned to each class given the latent class.
+`classification_error()` returns that matrix and its logits, and
+`bch_weights()` the BCH weights:
+
+```{r}
+round(classification_error(best)$D, 3)
+```
+
+Here the matrix is close to the identity, and a correction changes
+nothing. With overlapping classes it matters a great deal; the examples of
+`?fmm_sim2` carry out both analyses on the second tutorial data set and
+compare them with the generating values.
 
 ## Step 5 - bootstrapped likelihood ratio test
 
-The LMR/VLMR test printed by Mplus (TECH11) is a proprietary analytic
-approximation; fmmflow instead provides the parametric bootstrapped LRT,
-which performed best in the simulations of Nylund et al. (2007). It
-refits both models on every bootstrap draw, so it is expensive -- budget
-`n_boot = 99` or more with realistic starts for a paper.
+The test compares `k` classes with `k - 1` by a parametric bootstrap. It
+fits both models to every bootstrap sample, so it is expensive; `cores`
+spreads the draws over processes.
 
 ```{r, eval = FALSE}
-blrt(fma_run, k = 2:3, n_boot = 99, seed = 1,
-     starts = fmm_starts(8, 2))
+blrt(fmm3_run, k = 2:4, n_boot = 99, seed = 1, cores = 4)
 ```
+
+Two things deserve attention.
+
+* *The record.* A bootstrap fit that ends at a local maximum makes the
+  test too liberal. `blrt()` therefore starts every bootstrap fit from
+  informed as well as random values, records whether the best
+  loglikelihood of each model was replicated among its random starts,
+  refits the draws that could change the p-value, and reports how many
+  draws stayed unreplicated and how much the p-value depends on them
+  (`p_lower` and `p_upper`, which are sensitivity values, not bounds).
+  Replication within a draw makes a local solution less likely; it does
+  not exclude one. See `?blrt`.
+* *Which model to test.* The test is informative only when both solutions
+  it compares are proper ones. For a model with class-specific residual
+  variances and more classes than the data support they usually are not,
+  and `blrt()` warns. If equal residual variances are tenable, that number
+  of classes can be tested with them, as above. Test in both directions:
+  the retained `k` against `k - 1`, and `k + 1` against `k`.
+
+The Lo-Mendell-Rubin test, an analytic approximation to the distribution
+of the same statistic, is not provided.
 
 ## Notes on estimation
 
-* Estimation is maximum likelihood via OpenMx, with full-information
-  handling of missing data (`na_action = "fiml"`). Mplus `MLR` yields the
-  same loglikelihood and point estimates; only standard errors differ.
-* Mixture likelihoods are multimodal. fmmflow's starts rotate three anchor
-  strategies (k-means, random exemplars, uniform-range draws) and polish
-  the best solutions to full precision, but no finite number of starts
-  *guarantees* the global maximum -- replicate the best loglikelihood
-  before trusting a solution, exactly as you would in Mplus.
-* Classes are reported sorted by the model-implied mean of the first
-  indicator, so class labels are stable across runs and comparable across
-  `k` (mixture class labels are otherwise arbitrary).
+* Estimation is maximum likelihood, with full-information handling of
+  missing data (`na_action = "fiml"`). The search over starting values is
+  run by the EM algorithm; the reported estimates come from a final pass
+  of the 'OpenMx' optimizer, and the standard errors from the casewise
+  scores of the model.
+* Mixture likelihoods are multimodal. No finite number of starts
+  guarantees the global maximum, and a replicated loglikelihood is
+  evidence for a maximum, not proof that it is the highest one.
+* A solution that is converged, replicated, and admissible is a necessary
+  condition for interpreting a model, not a sufficient one: a
+  misspecified model can be perfectly stable.
 
 ## References
 

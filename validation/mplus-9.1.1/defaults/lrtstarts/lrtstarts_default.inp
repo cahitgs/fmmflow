@@ -1,0 +1,13 @@
+TITLE: default of LRTSTARTS in Mplus (this input has no LRTSTARTS line);
+DATA: FILE = ../../moderate/data.dat;
+VARIABLE:
+  NAMES = id y1 y2 y3 y4 y5 y6 tclass;
+  USEVARIABLES = y1 y2 y3 y4 y5 y6;
+  MISSING = ALL (-999);
+  CLASSES = c(2);
+ANALYSIS:
+  TYPE = MIXTURE;
+  STARTS = 20 5;
+  PROCESSORS = 1;
+  LRTBOOTSTRAP = 2;
+OUTPUT: TECH14;

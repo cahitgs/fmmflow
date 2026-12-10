@@ -5,3 +5,10 @@
 # outputs generated from private research data - never commit
 dev/out/
 *.tar.gz
+# working folder of the article (unpublished material) - never commit
+revizyon/
+# replications of a simulation run that is still going (the finished run is in blrt_raw*.rds)
+simulation/results/blrt_parts*/
+simulation/results/blrt_partial*.rds
+# scratch files that Mplus leaves next to an input; they hold no results
+fort.16

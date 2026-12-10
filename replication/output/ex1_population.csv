@@ -1,0 +1,64 @@
+"parameter","class","indicator","value"
+"class proportion",1,NA,0.35
+"class proportion",2,NA,0.33
+"class proportion",3,NA,0.32
+"intercept",1,"y1",5.5
+"intercept",2,"y1",3.7
+"intercept",3,"y1",2.2
+"intercept",1,"y2",5.2
+"intercept",2,"y2",3.9
+"intercept",3,"y2",2
+"intercept",1,"y3",4
+"intercept",2,"y3",3.8
+"intercept",3,"y3",3.2
+"intercept",1,"y4",3
+"intercept",2,"y4",4
+"intercept",3,"y4",4.2
+"intercept",1,"y5",2.2
+"intercept",2,"y5",3.8
+"intercept",3,"y5",5.4
+"intercept",1,"y6",2
+"intercept",2,"y6",3.9
+"intercept",3,"y6",5.6
+"loading",1,"y1",0.8
+"loading",2,"y1",0.8
+"loading",3,"y1",0.8
+"loading",1,"y2",0.85
+"loading",2,"y2",0.85
+"loading",3,"y2",0.85
+"loading",1,"y3",0.7
+"loading",2,"y3",0.7
+"loading",3,"y3",0.7
+"loading",1,"y4",0.75
+"loading",2,"y4",0.75
+"loading",3,"y4",0.75
+"loading",1,"y5",0.8
+"loading",2,"y5",0.8
+"loading",3,"y5",0.8
+"loading",1,"y6",0.7
+"loading",2,"y6",0.7
+"loading",3,"y6",0.7
+"residual variance",1,"y1",0.25
+"residual variance",2,"y1",0.25
+"residual variance",3,"y1",0.25
+"residual variance",1,"y2",0.3025
+"residual variance",2,"y2",0.3025
+"residual variance",3,"y2",0.3025
+"residual variance",1,"y3",0.25
+"residual variance",2,"y3",0.25
+"residual variance",3,"y3",0.25
+"residual variance",1,"y4",0.3025
+"residual variance",2,"y4",0.3025
+"residual variance",3,"y4",0.3025
+"residual variance",1,"y5",0.25
+"residual variance",2,"y5",0.25
+"residual variance",3,"y5",0.25
+"residual variance",1,"y6",0.3025
+"residual variance",2,"y6",0.3025
+"residual variance",3,"y6",0.3025
+"factor mean",1,NA,0
+"factor mean",2,NA,0
+"factor mean",3,NA,0
+"factor variance",1,NA,1
+"factor variance",2,NA,1
+"factor variance",3,NA,1

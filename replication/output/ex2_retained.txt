@@ -1,0 +1,62 @@
+fmmflow fit: fma, k = 3 (n = 800)
+  LL = -4845.766 | npar = 32 | AIC = 9755.53 | BIC = 9905.44 | aBIC = 9803.82
+  entropy = 0.641 | smallest class = 11.2% (n = 90) | min avg PP = 0.754
+  class proportions: 0.127, 0.349, 0.524
+  class counts:      90, 282, 428 (modal assignment)
+  converged:  yes (optimizer status: OK)
+  replicated: yes (best loglikelihood reached by 20 of 20 random final-stage starts)
+  admissible: yes
+
+fmmflow fit: fma, k = 3 (n = 800)
+  LL = -4845.766 | npar = 32 | AIC = 9755.53 | BIC = 9905.44 | aBIC = 9803.82
+  entropy = 0.641 | smallest class = 11.2% (n = 90) | min avg PP = 0.754
+  class proportions: 0.127, 0.349, 0.524
+  class counts:      90, 282, 428 (modal assignment)
+  converged:  yes (optimizer status: OK)
+  replicated: yes (best loglikelihood reached by 20 of 20 random final-stage starts)
+  admissible: yes
+
+Diagnostics of the final optimizer pass:
+  largest absolute gradient (loglikelihood scale): 5.3e-07
+  loglikelihood gain of a Newton step: 6.8e-15
+  information matrix positive definite: yes (condition number  407)
+  parameters at a bound: none
+
+Parameter estimates (reported class order):
+      label  matrix indicator class estimate    se se_robust
+  lambda_y1  lambda        y1    NA    0.808 0.033     0.035
+  lambda_y2  lambda        y2    NA    0.814 0.036     0.036
+  lambda_y3  lambda        y3    NA    0.678 0.027     0.028
+  lambda_y4  lambda        y4    NA    0.710 0.030     0.030
+  lambda_y5  lambda        y5    NA    0.770 0.034     0.036
+  lambda_y6  lambda        y6    NA    0.669 0.035     0.035
+ logitpi_c2 logitpi      <NA>     2    1.011 0.234     0.259
+ logitpi_c3 logitpi      <NA>     3    1.418 0.235     0.267
+   nu_y1_c1      nu        y1     1    3.229 0.143     0.173
+   nu_y2_c1      nu        y2     1    2.953 0.153     0.190
+   nu_y3_c1      nu        y3     1    3.342 0.126     0.168
+   nu_y4_c1      nu        y4     1    3.895 0.125     0.148
+   nu_y5_c1      nu        y5     1    4.351 0.139     0.177
+   nu_y6_c1      nu        y6     1    4.495 0.127     0.150
+   nu_y1_c2      nu        y1     2    3.853 0.088     0.083
+   nu_y2_c2      nu        y2     2    3.703 0.094     0.086
+   nu_y3_c2      nu        y3     2    3.717 0.076     0.075
+   nu_y4_c2      nu        y4     2    3.797 0.080     0.079
+   nu_y5_c2      nu        y5     2    3.697 0.090     0.097
+   nu_y6_c2      nu        y6     2    3.926 0.088     0.095
+   nu_y1_c3      nu        y1     3    4.328 0.062     0.060
+   nu_y2_c3      nu        y2     3    4.116 0.066     0.066
+   nu_y3_c3      nu        y3     3    3.675 0.052     0.048
+   nu_y4_c3      nu        y4     3    3.421 0.057     0.055
+   nu_y5_c3      nu        y5     3    3.153 0.061     0.058
+   nu_y6_c3      nu        y6     3    3.086 0.062     0.062
+   theta_y1   theta        y1    NA    0.242 0.026     0.026
+   theta_y2   theta        y2    NA    0.332 0.030     0.032
+   theta_y3   theta        y3    NA    0.271 0.018     0.017
+   theta_y4   theta        y4    NA    0.312 0.020     0.021
+   theta_y5   theta        y5    NA    0.297 0.025     0.026
+   theta_y6   theta        y6    NA    0.262 0.027     0.029
+
+Average posterior probability by assigned class:
+class1 class2 class3 
+ 0.851  0.754  0.875 

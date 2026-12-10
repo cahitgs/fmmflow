@@ -19,8 +19,21 @@ returned invisibly.}
 }
 \value{
 A data frame with one row per fitted model: \code{model}, \code{k}, \code{npar},
-\code{LL}, \code{converged}, \code{best_ll_reps}, \code{AIC}, \code{BIC}, \code{aBIC}, \code{CAIC}, \code{AWE},
-\code{entropy}, \code{smallest_class_pct}, \code{min_avg_pp}, \code{warnings}.
+\code{LL}, \code{converged}, \code{replicated}, \code{admissible}, \code{best_ll_reps}, \code{AIC},
+\code{BIC}, \code{aBIC}, \code{CAIC}, \code{AWE}, \code{entropy}, \code{smallest_class_pct},
+\code{smallest_class_n}, \code{min_avg_pp}, \code{warnings}.
+
+Three columns answer three different questions about a solution.
+\code{converged}: the optimizer's final pass ended with a status of 0 or 1
+and the analytic gradient confirms that the reported point is a
+stationary point (see \code{\link[=fit_fmm_single]{fit_fmm_single()}}). \code{replicated}: at least
+\code{min_reps} random final-stage starts (see \code{\link[=fmm_starts]{fmm_starts()}}) reached the
+best loglikelihood, whose count is \code{best_ll_reps}. \code{admissible}: no
+variance parameter is at its lower bound, every class has members, and
+the information matrix is positive definite. A model that could not be
+estimated at all has no row; \code{\link[=fit_fmm]{fit_fmm()}} lists it in \code{failed}.
+\code{smallest_class_pct} and \code{smallest_class_n} are the share and the number
+of observations assigned to the smallest class by modal assignment.
 }
 \description{
 Publication-ready model comparison table

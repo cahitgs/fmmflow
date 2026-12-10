@@ -1,0 +1,2 @@
+"k","T","p","p_lower","p_upper","n_boot_used","n_failed","n_nonreplicated","n_negative","n_refitted","n_inadmissible","refit_gain_max","T_boot_max"
+4,14.7262522209148,0.53,0.53,0.53,99,0,13,0,11,0,5.63886715099216e-11,28.4369255755446

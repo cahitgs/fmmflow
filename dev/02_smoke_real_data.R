@@ -1,13 +1,16 @@
 # End-to-end smoke run on real SPSS data (NOT part of the package or its
-# tests; results land in dev/out/). Adjust `sav_path` and the indicator
-# selection for your analysis.
+# tests; results land in dev/out/). Set FMMFLOW_SAV_PATH and adjust the
+# indicator selection for your analysis.
 
 devtools::load_all(".")
 if (!requireNamespace("haven", quietly = TRUE)) {
   install.packages("haven", type = "binary")
 }
 
-sav_path <- "C:/Users/tekno/Desktop/VERİ SETİ.sav"
+# The data file is not part of the repository: give its path in the
+# environment variable FMMFLOW_SAV_PATH.
+sav_path <- Sys.getenv("FMMFLOW_SAV_PATH")
+if (!nzchar(sav_path)) stop("Set FMMFLOW_SAV_PATH to the path of the SPSS file.")
 d_raw <- haven::read_sav(sav_path)
 d <- as.data.frame(haven::zap_labels(d_raw))
 cat("Rows:", nrow(d), "| Columns:", ncol(d), "\n")

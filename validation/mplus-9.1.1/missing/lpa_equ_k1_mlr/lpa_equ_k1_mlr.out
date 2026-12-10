@@ -1,0 +1,471 @@
+Mplus VERSION 9.1.1
+MUTHEN & MUTHEN
+11/14/2026   6:28 PM
+
+INPUT INSTRUCTIONS
+
+  TITLE: lpa, equal residual variances, 1 class(es);
+  DATA: FILE = ../data.dat;
+  VARIABLE:
+    NAMES = id y1 y2 y3 y4 y5 y6 tclass;
+    USEVARIABLES = y1 y2 y3 y4 y5 y6;
+    IDVARIABLE = id;
+    MISSING = ALL (-999);
+    CLASSES = c(1);
+  ANALYSIS:
+    TYPE = MIXTURE;
+    ESTIMATOR = MLR;
+    STARTS = 400 100;
+    STITERATIONS = 20;
+    PROCESSORS = 2;
+  MODEL:
+    %OVERALL%
+    %c#1%
+    [y1 y2 y3 y4 y5 y6];
+    y1 y2 y3 y4 y5 y6 (t1-t6);
+  OUTPUT: TECH1;
+
+
+
+*** WARNING in MODEL command
+  All variables are uncorrelated with all other variables within class.
+  Check that this is what is intended.
+   1 ERROR(S) FOUND IN THE INPUT INSTRUCTIONS
+   1 WARNING(S) FOUND IN THE INPUT INSTRUCTIONS
+
+
+
+lpa, equal residual variances, 1 class(es);
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 1
+Number of observations                                         800
+
+Number of dependent variables                                    6
+Number of independent variables                                  0
+Number of continuous latent variables                            0
+Number of categorical latent variables                           1
+
+Observed dependent variables
+
+  Continuous
+   Y1          Y2          Y3          Y4          Y5          Y6
+
+Categorical latent variables
+   C
+
+Variables with special functions
+
+  ID variable           ID
+
+Estimator                                                      MLR
+Information matrix                                        OBSERVED
+Optimization Specifications for the Quasi-Newton Algorithm for
+Continuous Outcomes
+  Maximum number of iterations                                 100
+  Convergence criterion                                  0.100D-05
+Optimization Specifications for the EM Algorithm
+  Maximum number of iterations                                 500
+  Convergence criteria
+    Loglikelihood change                                 0.100D-06
+    Relative loglikelihood change                        0.100D-06
+    Derivative                                           0.100D-05
+Optimization Specifications for the M step of the EM Algorithm for
+Categorical Latent Variables
+  Number of M step iterations                                    1
+  M step convergence criterion                           0.100D-05
+  Basis for M step termination                           ITERATION
+Optimization Specifications for the M step of the EM Algorithm for
+Censored, Binary or Ordered Categorical (Ordinal), Unordered
+Categorical (Nominal) and Count Outcomes
+  Number of M step iterations                                    1
+  M step convergence criterion                           0.100D-05
+  Basis for M step termination                           ITERATION
+  Maximum value for logit thresholds                            15
+  Minimum value for logit thresholds                           -15
+  Minimum expected cell size for chi-square              0.100D-01
+Maximum number of iterations for H1                           2000
+Convergence criterion for H1                             0.100D-03
+Optimization algorithm                                         EMA
+Random Starts Specifications
+  Number of initial stage random starts                        400
+  Number of final stage optimizations                          100
+  Number of initial stage iterations                            20
+  Initial stage convergence criterion                    0.100D+01
+  Random starts scale                                    0.500D+01
+  Random seed for generating random starts                       0
+
+Input data file(s)
+  ../data.dat
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+     Number of missing data patterns            30
+     Number of y missing data patterns          30
+     Number of u missing data patterns           0
+
+
+COVARIANCE COVERAGE OF DATA
+
+Minimum covariance coverage value   0.100
+
+
+     PROPORTION OF DATA PRESENT FOR Y
+
+
+           Covariance Coverage
+              Y1            Y2            Y3            Y4            Y5
+              ________      ________      ________      ________      ________
+ Y1             0.899
+ Y2             0.800         0.895
+ Y3             0.806         0.804         0.902
+ Y4             0.804         0.799         0.806         0.895
+ Y5             0.795         0.794         0.802         0.789         0.889
+ Y6             0.820         0.810         0.815         0.818         0.802
+
+
+           Covariance Coverage
+              Y6
+              ________
+ Y6             0.906
+
+
+
+UNIVARIATE SAMPLE STATISTICS
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     Y1                    4.003      -0.059       0.008    0.14%       3.120      3.770      4.015
+             719.000       1.062       0.282       7.226    0.14%       4.271      4.831
+     Y2                    3.916      -0.020       0.750    0.14%       2.987      3.669      3.916
+             716.000       1.145      -0.102       7.435    0.14%       4.197      4.794
+     Y3                    3.706       0.019       1.140    0.14%       3.021      3.500      3.712
+             722.000       0.691      -0.086       6.183    0.14%       3.885      4.417
+     Y4                    3.644       0.082       0.976    0.14%       2.826      3.418      3.663
+             716.000       0.937      -0.019       7.004    0.14%       3.842      4.467
+     Y5                    3.573       0.016      -0.072    0.14%       2.720      3.292      3.554
+             711.000       1.076       0.001       6.889    0.14%       3.837      4.453
+     Y6                    3.553       0.150       0.805    0.14%       2.776      3.290      3.538
+             725.000       0.878      -0.130       6.263    0.14%       3.753      4.315
+
+RANDOM STARTS RESULTS RANKED FROM THE BEST TO THE WORST LOGLIKELIHOOD VALUES
+
+Final stage loglikelihood values at local maxima, seeds, and initial stage start numbers:
+
+           -6006.213  655497           376
+           -6006.213  507154           387
+           -6006.213  830529           279
+           -6006.213  65651            214
+           -6006.213  642909           251
+           -6006.213  415931           10
+           -6006.213  50887            389
+           -6006.213  626087           314
+           -6006.213  667250           318
+           -6006.213  849670           347
+           -6006.213  794236           127
+           -6006.213  900268           327
+           -6006.213  441191           361
+           -6006.213  347515           24
+           -6006.213  455617           242
+           -6006.213  565819           65
+           -6006.213  483369           270
+           -6006.213  636396           168
+           -6006.213  801717           364
+           -6006.213  580405           286
+           -6006.213  12477            155
+           -6006.213  850545           357
+           -6006.213  621542           375
+           -6006.213  17359            227
+           -6006.213  751054           117
+           -6006.213  945065           255
+           -6006.213  127215           9
+           -6006.213  722748           346
+           -6006.213  89970            223
+           -6006.213  39136            226
+           -6006.213  15715            274
+           -6006.213  669634           335
+           -6006.213  569833           85
+           -6006.213  314757           345
+           -6006.213  27071            15
+           -6006.213  926283           269
+           -6006.213  118421           139
+           -6006.213  264935           281
+           -6006.213  377504           294
+           -6006.213  81117            305
+           -6006.213  263268           165
+           -6006.213  153053           378
+           -6006.213  749453           33
+           -6006.213  246575           291
+           -6006.213  211281           292
+           -6006.213  696773           80
+           -6006.213  644297           340
+           -6006.213  246261           38
+           -6006.213  857799           315
+           -6006.213  407168           44
+           -6006.213  777045           377
+           -6006.213  260601           36
+           -6006.213  462228           298
+           -6006.213  902278           21
+           -6006.213  36714            201
+           -6006.213  534864           307
+           -6006.213  563002           360
+           -6006.213  416250           390
+           -6006.213  76974            16
+           -6006.213  829540           324
+           -6006.213  860772           174
+           -6006.213  728038           177
+           -6006.213  285380           1
+           -6006.213  765392           382
+           -6006.213  840078           203
+           -6006.213  797594           234
+           -6006.213  366706           29
+           -6006.213  937225           394
+           -6006.213  207896           25
+           -6006.213  443917           60
+           -6006.213  732596           320
+           -6006.213  437181           135
+           -6006.213  282464           283
+           -6006.213  195353           225
+           -6006.213  175199           247
+           -6006.213  970689           266
+           -6006.213  40340            188
+           -6006.213  726035           191
+           -6006.213  70118            104
+           -6006.213  957392           79
+           -6006.213  637345           19
+           -6006.213  715561           125
+           -6006.213  227563           63
+           -6006.213  22089            143
+           -6006.213  456213           160
+           -6006.213  783165           170
+           -6006.213  751153           110
+           -6006.213  830392           35
+           -6006.213  475420           71
+           -6006.213  618000           190
+           -6006.213  535804           111
+           -6006.213  576220           115
+           -6006.213  93468            3
+           -6006.213  606576           151
+           -6006.213  573096           20
+           -6006.213  107446           12
+           -6006.213  903369           134
+           -6006.213  415502           194
+           -6006.213  471398           74
+           -6006.213  unperturbed      0
+
+
+
+THE MODEL ESTIMATION TERMINATED NORMALLY
+
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       12
+
+Loglikelihood
+
+          H0 Value                       -6006.213
+          H0 Scaling Correction Factor      0.9978
+            for MLR
+
+Information Criteria
+
+          Akaike (AIC)                   12036.425
+          Bayesian (BIC)                 12092.641
+          Sample-Size Adjusted BIC       12054.534
+            (n* = (n + 2) / 24)
+
+
+
+FINAL CLASS COUNTS AND PROPORTIONS FOR THE LATENT CLASSES
+BASED ON THE ESTIMATED MODEL
+
+    Latent
+   Classes
+
+       1        800.00000          1.00000
+
+
+FINAL CLASS COUNTS AND PROPORTIONS FOR THE LATENT CLASSES
+BASED ON ESTIMATED POSTERIOR PROBABILITIES
+
+    Latent
+   Classes
+
+       1        800.00000          1.00000
+
+
+FINAL CLASS COUNTS AND PROPORTIONS FOR THE LATENT CLASSES
+BASED ON THEIR MOST LIKELY LATENT CLASS MEMBERSHIP
+
+Class Counts and Proportions
+
+    Latent
+   Classes
+
+       1              800          1.00000
+
+
+Average Latent Class Probabilities for Most Likely Latent Class Membership (Row)
+by Latent Class (Column)
+
+           1
+
+    1   1.000
+
+
+Classification Probabilities for the Most Likely Latent Class Membership (Column)
+by Latent Class (Row)
+
+           1
+
+    1   1.000
+
+
+Logits for the Classification Probabilities for the Most Likely Latent Class Membership (Column)
+by Latent Class (Row)
+
+              1
+
+    1      0.000
+
+
+MODEL RESULTS
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+Latent Class 1
+
+ Means
+    Y1                 4.003      0.038    104.150      0.000
+    Y2                 3.916      0.040     97.929      0.000
+    Y3                 3.706      0.031    119.813      0.000
+    Y4                 3.644      0.036    100.709      0.000
+    Y5                 3.573      0.039     91.873      0.000
+    Y6                 3.553      0.035    102.122      0.000
+
+ Variances
+    Y1                 1.062      0.060     17.750      0.000
+    Y2                 1.145      0.059     19.425      0.000
+    Y3                 0.691      0.036     19.422      0.000
+    Y4                 0.937      0.049     19.009      0.000
+    Y5                 1.076      0.057     18.848      0.000
+    Y6                 0.878      0.045     19.690      0.000
+
+
+QUALITY OF NUMERICAL RESULTS
+
+     Condition Number for the Information Matrix              0.141E-01
+       (ratio of smallest to largest eigenvalue)
+
+
+TECHNICAL 1 OUTPUT
+
+
+     PARAMETER SPECIFICATION FOR LATENT CLASS 1
+
+
+           NU
+              Y1            Y2            Y3            Y4            Y5
+              ________      ________      ________      ________      ________
+                    1             2             3             4             5
+
+
+           NU
+              Y6
+              ________
+                    6
+
+
+           THETA
+              Y1            Y2            Y3            Y4            Y5
+              ________      ________      ________      ________      ________
+ Y1                 7
+ Y2                 0             8
+ Y3                 0             0             9
+ Y4                 0             0             0            10
+ Y5                 0             0             0             0            11
+ Y6                 0             0             0             0             0
+
+
+           THETA
+              Y6
+              ________
+ Y6                12
+
+
+     PARAMETER SPECIFICATION FOR LATENT CLASS REGRESSION MODEL PART
+
+
+           ALPHA(C)
+              C#1
+              ________
+                    0
+
+
+     STARTING VALUES FOR LATENT CLASS 1
+
+
+           NU
+              Y1            Y2            Y3            Y4            Y5
+              ________      ________      ________      ________      ________
+                4.003         3.916         3.706         3.644         3.573
+
+
+           NU
+              Y6
+              ________
+                3.553
+
+
+           THETA
+              Y1            Y2            Y3            Y4            Y5
+              ________      ________      ________      ________      ________
+ Y1             0.531
+ Y2             0.000         0.572
+ Y3             0.000         0.000         0.345
+ Y4             0.000         0.000         0.000         0.469
+ Y5             0.000         0.000         0.000         0.000         0.538
+ Y6             0.000         0.000         0.000         0.000         0.000
+
+
+           THETA
+              Y6
+              ________
+ Y6             0.439
+
+
+     STARTING VALUES FOR LATENT CLASS REGRESSION MODEL PART
+
+
+           ALPHA(C)
+              C#1
+              ________
+                0.000
+
+
+     Beginning Time:  18:28:10
+        Ending Time:  18:28:17
+       Elapsed Time:  00:00:07
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2026 Muthen & Muthen

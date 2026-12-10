@@ -1,0 +1,31 @@
+"name","value"
+"n",700
+"correctly_assigned",699
+"k2_class1_n",448
+"k2_class2_n",252
+"k2_class1_to_k3_class1",218
+"k2_class1_to_k3_class2",230
+"k2_class1_to_k3_class3",0
+"k2_class2_to_k3_class3",251
+"k3_class3_n",251
+"same_class_equal_and_class_specific",700
+"level_share_fma3_factor",0.00688590186138315
+"level_share_fma3_elevation",0.00612349284418362
+"level_share_lpa4_elevation",0.330689047565275
+"loading_min",0.726883042050144
+"loading_max",0.878982661926338
+"se_max_abs_difference",0.00596029588901106
+"se_max_rel_difference",0.157733024895815
+"gradient_max",2.66224098403531e-05
+"ll_gain",7.4882453198992e-13
+"condition_number",53.3502628842567
+"classification_min_diagonal",0.999435198156748
+"seconds: lpa, k = 1..6, 200/20 starts",37.74
+"seconds: fma, k = 1..6, 200/20 starts",168.2
+"seconds: lpa, k = 1..6, 50/5 starts",11.86
+"seconds: fma, k = 1..6, 50/5 starts",62.52
+"seconds: fmm1, fmm2, fmm3, fmm4, k = 1..4, 200/20 starts",520.11
+"seconds: fma, equal residual variances, k = 1..4, 1000/50 starts",149.64
+"seconds: BLRT, class-specific residual variances, k = 2..4, 99 draws, 40/8 starts, 6 processes",1386.7
+"seconds: BLRT, equal residual variances, k = 2..4, 99 draws, 40/8 starts, 6 processes",569.48
+"seconds: BLRT, equal residual variances, k = 4, 99 draws, 100/20 starts, 6 processes",367.43

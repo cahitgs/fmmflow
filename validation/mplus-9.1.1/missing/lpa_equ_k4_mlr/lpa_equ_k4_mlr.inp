@@ -1,0 +1,32 @@
+TITLE: lpa, equal residual variances, 4 class(es);
+DATA: FILE = ../data.dat;
+VARIABLE:
+  NAMES = id y1 y2 y3 y4 y5 y6 tclass;
+  USEVARIABLES = y1 y2 y3 y4 y5 y6;
+  IDVARIABLE = id;
+  MISSING = ALL (-999);
+  CLASSES = c(4);
+ANALYSIS:
+  TYPE = MIXTURE;
+  ESTIMATOR = MLR;
+  STARTS = 400 100;
+  STITERATIONS = 20;
+  PROCESSORS = 2;
+MODEL:
+  %OVERALL%
+  %c#1%
+  [y1 y2 y3 y4 y5 y6];
+  y1 y2 y3 y4 y5 y6 (t1-t6);
+  %c#2%
+  [y1 y2 y3 y4 y5 y6];
+  y1 y2 y3 y4 y5 y6 (t1-t6);
+  %c#3%
+  [y1 y2 y3 y4 y5 y6];
+  y1 y2 y3 y4 y5 y6 (t1-t6);
+  %c#4%
+  [y1 y2 y3 y4 y5 y6];
+  y1 y2 y3 y4 y5 y6 (t1-t6);
+OUTPUT: TECH1;
+SAVEDATA:
+  FILE = cprob.dat;
+  SAVE = CPROB;

@@ -1,0 +1,3 @@
+"condition","k","ll_mplus","ll_fmmflow","fmmflow_reps","ll_with_small_variance_starts","converged","replicated","admissible","note","gain"
+"easy",3,-6294.589,-6299.82456,19,-6299.38304588369,TRUE,FALSE,FALSE,"best loglikelihood not replicated; consider more starts; factor variance at its lower bound (class 3)",0.4415
+"factor",3,-6264.158,-6269.643098,17,-6269.64309843991,TRUE,TRUE,TRUE,"",0

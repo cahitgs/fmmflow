@@ -7,30 +7,60 @@
 blrt(
   run,
   k = NULL,
-  n_boot = 49L,
-  starts = fmm_starts(n_initial = 4L, n_final = 1L),
+  n_boot = 99L,
+  starts = fmm_starts(n_initial = 40L, n_final = 8L),
   seed = NULL,
-  verbose = TRUE
+  verbose = TRUE,
+  max_refits = 1L,
+  cores = 1L,
+  cl = NULL
 )
 }
 \arguments{
 \item{run}{A \code{fmmflow_run} from \code{\link[=fit_fmm]{fit_fmm()}}.}
 
 \item{k}{Integer vector of class counts to test against \code{k - 1}. Defaults
-to every \code{k >= 2} in \code{run} whose \code{k - 1} neighbour is also present.}
+to every \code{k >= 2} in \code{run} whose \code{k - 1} neighbour is also present. To
+judge a retained k-class model, test both \code{k} against \code{k - 1} and
+\code{k + 1} against \code{k}.}
 
-\item{n_boot}{Number of bootstrap replicates.}
+\item{n_boot}{Number of bootstrap replicates. The smallest attainable
+p-value is \code{1 / (n_boot + 1)}.}
 
-\item{starts}{\code{\link[=fmm_starts]{fmm_starts()}} control for the bootstrap refits.}
+\item{starts}{\code{\link[=fmm_starts]{fmm_starts()}} control for the bootstrap fits. The default,
+40 initial and 8 final-stage starts, is the one Mplus uses for the
+k-class model in its bootstrap test (\verb{LRTSTARTS = 0 0 40 8}); here it
+applies to both models. Its \code{n_final} must be at least its \code{min_reps},
+otherwise no draw can be replicated. A reported test should be shown
+not to change with a larger budget.}
 
 \item{seed}{Master seed for reproducibility.}
 
 \item{verbose}{Print progress.}
+
+\item{max_refits}{How many times a draw may be refitted with a doubled
+budget (see above).}
+
+\item{cores}{Number of processes over which the draws are spread. Needs
+the installed package on the workers.}
+
+\item{cl}{Optional cluster from the parallel package on which fmmflow is
+already loaded; overrides \code{cores}.}
 }
 \value{
-A data frame of class \code{fmm_blrt} with columns \code{k}, \code{T} (observed
-statistic), \code{p}, \code{n_boot_used}, and \code{n_failed} (replicates dropped
-because a refit errored).
+A data frame of class \code{fmm_blrt} with one row per tested \code{k}:
+\code{k}, \code{T} (observed statistic), \code{p}, \code{p_lower}, \code{p_upper} (the two
+sensitivity values described above), \code{n_boot_used}, \code{n_failed} (draws
+dropped because a fit stopped with an error), \code{n_nonreplicated} (draws
+in which at least one of the two models was not replicated),
+\code{n_negative}, \code{n_refitted} (draws that needed at least one refit),
+\code{n_inadmissible} (draws in which the k-class fit had a variance at its
+lower bound or an empty class), \code{refit_gain_max}, and \code{T_boot_max}.
+The attribute \code{"draws"} holds one row per bootstrap draw: its seed, the
+two loglikelihoods, how many random final-stage starts reached each,
+\code{T}, the gain of the refits in each model (\code{gain0}, \code{gain1}, in units
+of \code{T}), and the flags. \code{attr(x, "draws")} is the record to archive
+with a reported test.
 }
 \description{
 Parametric bootstrap (McLachlan, 1987; recommended over LMR by Nylund,
@@ -41,19 +71,117 @@ each bootstrap sample, and the observed likelihood ratio statistic
 The p-value is \verb{(1 + #(T_b >= T_obs)) / (n_used + 1)}.
 }
 \details{
-The Mplus LMR/VLMR test is a proprietary analytic approximation and is
-intentionally not provided; the BLRT is the recommended alternative.
-Bootstrap samples are generated complete (no missing data), a documented
-limitation when the original data contain missingness.
-
-This is expensive: each bootstrap draw refits two mixture models. The
-default \code{starts} are deliberately small; increase \code{n_boot} (e.g. 99 or
-499) and starts for publication use.
+The Lo-Mendell-Rubin test (Lo, Mendell, & Rubin, 2001), an analytic
+approximation to the distribution of the same statistic, is not
+provided.
 }
+\section{Local solutions inside the bootstrap}{
+
+The reference distribution is only valid if both models reach their
+global maximum in every bootstrap sample. A local solution of the
+k-class model makes \code{T_b} too small, which makes the test too liberal.
+Three things work against this, and what happened is recorded draw by
+draw. None of them is a guarantee.
+\enumerate{
+\item \emph{Informed starts.} Besides the \code{starts$n_initial} random starts, the
+(k - 1)-class model is started at the values that generated the
+sample, and the k-class model next to the (k - 1)-class solution of
+that sample (each class split in two; see \code{nest_from} in
+\code{\link[=fit_fmm_single]{fit_fmm_single()}}). Informed starts can supply the solution, but
+they are not counted as replications.
+\item \emph{Replication.} In every draw the best loglikelihood of each model
+should be reached by at least \code{starts$min_reps} of the
+\code{starts$n_final} random final-stage starts; a draw in which it is not
+is recorded as not replicated. Agreement among a handful of starts
+makes a local solution less likely. It does not exclude one: a larger
+search can still find a higher loglikelihood in a draw that was
+replicated.
+\item \emph{Refitting.} A draw whose lack of replication could change the
+p-value (see below), or in which \code{T_b} is negative (impossible at
+global maxima, because the models are nested), is refitted with the
+number of starts doubled, up to \code{max_refits} times. The earlier
+solution is passed on as a start, so a refit can only raise the
+loglikelihood. How much each refit changed the statistic is recorded.
+}
+
+Draws that remain unreplicated are kept, and the p-value is reported
+with two sensitivity values. A k-class fit that is not replicated may
+have missed a higher loglikelihood, in which case its \code{T_b} is too
+small; a (k - 1)-class fit that is not replicated may make \code{T_b} too
+large in the same way. The refits give a yardstick for the size of such
+errors: \code{refit_gain_max} is the largest change that doubling the starts
+produced in a bootstrap statistic in any draw of the test (in either
+model). \code{p_upper} is the p-value obtained when the statistic of every
+draw whose k-class fit is not replicated is raised by that amount, and
+\code{p_lower} the one obtained when the statistic of every draw whose
+(k - 1)-class fit is not replicated is lowered by it. These are not
+bounds on the p-value. A larger search can move a statistic by more than
+one doubling did, a replicated draw can sit at a local solution as well,
+and the Monte Carlo error of \code{n_boot} draws comes on top (its standard
+error is \code{sqrt(p (1 - p) / n_boot)}). They show how much the result
+depends on the unreplicated draws. \code{n_nonreplicated} and \code{T_boot_max},
+the largest bootstrap statistic found, are reported with them, so that
+the worst case (every unreplicated draw counted as exceeding the
+observed statistic) can be judged as well. With \code{max_refits = 0} no
+change is observed, and the two values are that worst case. If \code{p_lower}
+and \code{p_upper} lead to different conclusions, a warning says so: increase
+\code{starts} or \code{max_refits}.
+
+A draw in which one of the two first fits stops with an error is dropped
+and counted in \code{n_failed}. A refit that stops with an error is ignored,
+and the draw keeps the result it had.
+}
+
+\section{When the test is not informative}{
+
+The likelihood ratio compares two maxima. If the observed k-class
+solution is not a proper one (a variance at its lower bound, a class
+without members), the observed statistic does not compare two models,
+and \code{blrt()} warns. With class-specific residual variances the
+likelihood of every mixture with two or more classes is unbounded: it
+grows without limit as a class closes in on a single observation and
+its residual variances go to zero. What is reported for such a model is
+the best solution found above the lower bound of the variances. When the
+data support the classes, that is a proper interior solution; when the
+model has more classes than the data support, the search ends at the
+bound instead, in the data and in most bootstrap samples
+(\code{n_inadmissible} counts the draws in which the k-class fit was not
+admissible), and the result depends on the bound and on how long one
+searches. A test of that k can be based on the specification with equal
+residual variances, whose likelihood is bounded; this tests the number
+of classes of a different model, and it is appropriate when equal
+residual variances are tenable.
+
+Bootstrap samples carry the missing-data pattern of the analyzed data,
+row by row, so the reference distribution refers to the same amount of
+information as the observed statistic.
+
+This is expensive: each bootstrap draw refits two mixture models with
+the full multistart search. Use \code{cores} to spread the draws over
+processes; the result does not depend on the number of cores, because
+every draw has its own seed.
+}
+
 \examples{
 \donttest{
 run <- fit_fmm(fmm_sim, paste0("y", 1:6), classes = 1:3, model = "lpa",
-               starts = fmm_starts(6, 2, seed = 1), verbose = FALSE)
-blrt(run, k = 2, n_boot = 5, seed = 1)  # tiny n_boot for speed
+               starts = fmm_starts(6, 3, seed = 1), verbose = FALSE)
+res <- blrt(run, k = 2, n_boot = 5, seed = 1,   # tiny n_boot for speed
+            starts = fmm_starts(4, 3))
+res
+head(attr(res, "draws"))
 }
+}
+\references{
+Lo, Y., Mendell, N. R., & Rubin, D. B. (2001). Testing the number of
+components in a normal mixture. \emph{Biometrika, 88}(3), 767-778.
+
+McLachlan, G. J. (1987). On bootstrapping the likelihood ratio test
+statistic for the number of components in a normal mixture. \emph{Applied
+Statistics, 36}(3), 318-324.
+
+Nylund, K. L., Asparouhov, T., & Muthen, B. O. (2007). Deciding on the
+number of classes in latent class analysis and growth mixture modeling:
+A Monte Carlo simulation study. \emph{Structural Equation Modeling, 14}(4),
+535-569.
 }

@@ -1,6 +1,6 @@
 Package: fmmflow
 Title: Factor Mixture Model Workflow with 'OpenMx'
-Version: 0.1.1
+Version: 0.2.0
 Authors@R:
     person("Mehmet Cahit", "Marangoz", , "cahitgs@gmail.com", role = c("aut", "cre"))
 Description: Specify, estimate, and compare latent profile and factor
@@ -17,6 +17,7 @@ Depends:
 Imports:
     ggplot2 (>= 3.4),
     OpenMx (>= 2.21),
+    parallel,
     stats,
     utils
 Suggests:
@@ -33,4 +34,4 @@ Config/testthat/edition: 3
 Encoding: UTF-8
 LazyData: true
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 8.0.0
+Config/roxygen2/version: 8.1.1

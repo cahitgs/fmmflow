@@ -1,0 +1,9 @@
+"cell","test","k","subset","replications","rejection_rate","mc_se","rejection_rate_upper","mean_draws","share_draws_nonreplicated","share_draws_inadmissible","median_T","mean_minutes"
+"two","smaller model false",2,"all replications",200,1,0,1,40,0.152,0.00025,914.559613723958,11.8009208333333
+"two","smaller model false",2,"observed solutions replicated and admissible",200,1,0,1,40,0.152,0.00025,914.559613723958,11.8009208333333
+"two","smaller model true",3,"all replications",200,0.065,0.0174320107847603,0.06,33.2,0.186596385542169,0,14.3158181398203,11.8009208333333
+"two","smaller model true",3,"observed solutions replicated and admissible",171,0.0760233918128655,0.0202677740507323,0.0701754385964912,34.2690058479532,0.186860068259386,0,14.4305690251122,12.0830253411306
+"three","smaller model false",3,"all replications",200,1,0,1,40,0.168875,0,58.6727743318206,32.36943
+"three","smaller model false",3,"observed solutions replicated and admissible",200,1,0,1,40,0.168875,0,58.6727743318206,32.36943
+"three","smaller model true",4,"all replications",200,0.045,0.014658615214269,0.035,30.4,0.338651315789474,0,15.2502850528736,32.36943
+"three","smaller model true",4,"observed solutions replicated and admissible",121,0.0495867768595041,0.019735425299119,0.0413223140495868,32.0661157024793,0.330670103092783,0,15.7451623418074,33.7055619834711

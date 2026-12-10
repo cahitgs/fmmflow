@@ -1,0 +1,10 @@
+fmmflow 0.2.0 (source tree) | run on 2026-11-20 16:57 
+System: Windows 10 x64 build 26300 
+Logical processors: 16 | processes used for the BLRT: 6 | everything else on one process
+Run times (seconds):
+  lpa, k = 1..6                                                          44.9
+  fma, class-varying residual variances, k = 1..6                       164.8
+  fma, equal residual variances, k = 1..6                                96.6
+  fmm1, fmm2, fmm4, k = 1..4                                            534.0
+  BLRT, equal residual variances, k = 2..4, 99 draws, 40/8 starts, 6 processes    641.5
+  BLRT, equal residual variances, k = 4, 99 draws, 100/20 starts, 6 processes    655.3

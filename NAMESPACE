@@ -9,6 +9,8 @@ S3method(plot,fmmflow_fit)
 S3method(plot,fmmflow_run)
 S3method(print,fmm_blrt)
 S3method(print,fmm_check)
+S3method(print,fmm_class_comparison)
+S3method(print,fmm_shape_level)
 S3method(print,fmm_starts)
 S3method(print,fmmflow_fit)
 S3method(print,fmmflow_run)
@@ -16,9 +18,13 @@ S3method(print,summary.fmmflow_fit)
 S3method(print,summary.fmmflow_run)
 S3method(summary,fmmflow_fit)
 S3method(summary,fmmflow_run)
+S3method(vcov,fmmflow_fit)
+export(bch_weights)
 export(blrt)
 export(check_fmm_data)
+export(classification_error)
 export(classify)
+export(compare_classes)
 export(fit_fmm)
 export(fit_fmm_single)
 export(fit_table)
@@ -31,34 +37,41 @@ export(plot_ic)
 export(plot_profiles)
 export(posterior_probs)
 export(run_fmm_app)
+export(shape_level)
 export(simulate_fmm)
 import(ggplot2)
-importFrom(OpenMx,mxAlgebra)
-importFrom(OpenMx,mxData)
-importFrom(OpenMx,mxEval)
-importFrom(OpenMx,mxEvalByName)
-importFrom(OpenMx,mxExpectationMixture)
-importFrom(OpenMx,mxExpectationNormal)
-importFrom(OpenMx,mxFitFunctionML)
-importFrom(OpenMx,mxMatrix)
-importFrom(OpenMx,mxModel)
-importFrom(OpenMx,mxOption)
-importFrom(OpenMx,mxRun)
-importFrom(OpenMx,mxTryHard)
-importFrom(OpenMx,omxGetParameters)
-importFrom(OpenMx,omxSetParameters)
-importFrom(stats,coef)
-importFrom(stats,complete.cases)
-importFrom(stats,dnorm)
-importFrom(stats,kmeans)
-importFrom(stats,logLik)
-importFrom(stats,quantile)
-importFrom(stats,rmultinom)
-importFrom(stats,rnorm)
-importFrom(stats,runif)
-importFrom(stats,sd)
-importFrom(stats,setNames)
-importFrom(stats,var)
-importFrom(stats,weighted.mean)
-importFrom(utils,head)
-importFrom(utils,write.csv)
+importFrom(OpenMx,
+  mxAlgebra,
+  mxData,
+  mxEval,
+  mxEvalByName,
+  mxExpectationMixture,
+  mxExpectationNormal,
+  mxFitFunctionML,
+  mxMatrix,
+  mxModel,
+  mxOption,
+  mxRun,
+  omxGetParameters,
+  omxSetParameters
+)
+importFrom(stats,
+  coef,
+  complete.cases,
+  dnorm,
+  kmeans,
+  logLik,
+  quantile,
+  rmultinom,
+  rnorm,
+  runif,
+  sd,
+  setNames,
+  var,
+  vcov,
+  weighted.mean
+)
+importFrom(utils,
+  head,
+  write.csv
+)

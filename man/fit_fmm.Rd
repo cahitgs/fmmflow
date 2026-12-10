@@ -15,7 +15,9 @@ fit_fmm(
   na_action = c("fiml", "listwise"),
   optimizer = c("CSOLNP", "SLSQP", "NPSOL"),
   verbose = TRUE,
-  progress = NULL
+  progress = NULL,
+  nested = TRUE,
+  hessian = TRUE
 )
 }
 \arguments{
@@ -44,6 +46,15 @@ or \code{"equal"}; honored by the \code{lpa}, \code{fma}, and \code{fmm4} preset
 
 \item{progress}{Optional callback \verb{function(step, total, label)}, called
 before each model is fitted (a hook for interactive front ends).}
+
+\item{nested}{If \code{TRUE} (default), the search for the k-class model also
+starts next to the (k - 1)-class solution whenever that model is part
+of the same run (see \code{nest_from} in \code{\link[=fit_fmm_single]{fit_fmm_single()}}). Set to
+\code{FALSE} to fit every class count independently of the others.}
+
+\item{hessian}{If \code{FALSE}, no standard errors are computed (see
+\code{\link[=fit_fmm_single]{fit_fmm_single()}}); for runs in which only the loglikelihoods are
+needed, such as simulations.}
 }
 \value{
 An object of class \code{fmmflow_run} with elements \code{fits} (named list

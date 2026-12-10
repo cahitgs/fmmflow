@@ -52,7 +52,9 @@ fit_row <- function(f) {
     k = f$k,
     npar = f$npar,
     LL = unname(ix["LL"]),
-    converged = f$status$ok,
+    converged = isTRUE(f$status$converged %||% f$status$ok),
+    replicated = isTRUE(f$status$replicated),
+    admissible = isTRUE(f$status$admissible),
     best_ll_reps = f$best_ll_replications,
     AIC = unname(ix["AIC"]),
     BIC = unname(ix["BIC"]),
@@ -61,6 +63,7 @@ fit_row <- function(f) {
     AWE = unname(ix["AWE"]),
     entropy = unname(ix["entropy"]),
     smallest_class_pct = unname(ix["smallest_class_pct"]),
+    smallest_class_n = as.integer(unname(ix["smallest_class_n"])),
     min_avg_pp = unname(ix["min_avg_pp"]),
     warnings = if (is.na(f$status$note %||% NA_character_)) "" else f$status$note,
     stringsAsFactors = FALSE
@@ -76,8 +79,21 @@ fit_row <- function(f) {
 #'   returned invisibly.
 #' @param ... Unused.
 #' @return A data frame with one row per fitted model: `model`, `k`, `npar`,
-#'   `LL`, `converged`, `best_ll_reps`, `AIC`, `BIC`, `aBIC`, `CAIC`, `AWE`,
-#'   `entropy`, `smallest_class_pct`, `min_avg_pp`, `warnings`.
+#'   `LL`, `converged`, `replicated`, `admissible`, `best_ll_reps`, `AIC`,
+#'   `BIC`, `aBIC`, `CAIC`, `AWE`, `entropy`, `smallest_class_pct`,
+#'   `smallest_class_n`, `min_avg_pp`, `warnings`.
+#'
+#'   Three columns answer three different questions about a solution.
+#'   `converged`: the optimizer's final pass ended with a status of 0 or 1
+#'   and the analytic gradient confirms that the reported point is a
+#'   stationary point (see [fit_fmm_single()]). `replicated`: at least
+#'   `min_reps` random final-stage starts (see [fmm_starts()]) reached the
+#'   best loglikelihood, whose count is `best_ll_reps`. `admissible`: no
+#'   variance parameter is at its lower bound, every class has members, and
+#'   the information matrix is positive definite. A model that could not be
+#'   estimated at all has no row; [fit_fmm()] lists it in `failed`.
+#'   `smallest_class_pct` and `smallest_class_n` are the share and the number
+#'   of observations assigned to the smallest class by modal assignment.
 #' @examples
 #' \donttest{
 #' run <- fit_fmm(fmm_sim, paste0("y", 1:6), classes = 1:2, model = "lpa",

@@ -20,8 +20,9 @@ A data frame with columns \code{.class}, \code{.prob_max}, and \code{.prob1} ...
 }
 \description{
 Returns the analyzed data together with the modal class, the maximum
-posterior probability, and one posterior column per class -- the standard
-export for downstream (e.g. three-step) analyses.
+posterior probability, and one posterior column per class. These columns
+are not the input of a three-step or BCH analysis: \code{\link[=classification_error]{classification_error()}}
+and \code{\link[=bch_weights]{bch_weights()}} return what those analyses need.
 }
 \examples{
 \donttest{

@@ -31,7 +31,7 @@ build_class_model <- function(class_idx, indicators, plan, values,
                      values = values$nu, labels = lab$nu, name = "Nu"),
     OpenMx::mxMatrix("Diag", nrow = J, ncol = J, free = TRUE,
                      values = values$theta, labels = lab$theta,
-                     lbound = 1e-4, name = "Theta")
+                     lbound = theta_lbound, name = "Theta")
   )
 
   if (plan$factor) {
@@ -43,7 +43,7 @@ build_class_model <- function(class_idx, indicators, plan, values,
                        name = "Lambda"),
       OpenMx::mxMatrix("Symm", nrow = 1, ncol = 1, free = psi_free,
                        values = if (psi_free) values$psi else 1,
-                       labels = lab$psi, lbound = 1e-6, name = "Psi"),
+                       labels = lab$psi, lbound = psi_lbound, name = "Psi"),
       OpenMx::mxMatrix("Full", nrow = 1, ncol = 1, free = alpha_free,
                        values = if (alpha_free) values$alpha else 0,
                        labels = lab$alpha, name = "Alpha"),
@@ -92,6 +92,34 @@ build_mixture_model <- function(data, indicators, k, plan, values_list,
     OpenMx::mxFitFunctionML()
   ))
   do.call(OpenMx::mxModel, args)
+}
+
+# Orientation of the factor. Fixing the factor variance sets the scale of the
+# factor but not its sign: multiplying the loadings (and the factor means,
+# where they are free) by -1 gives the same likelihood. The reported
+# orientation is the one in which the loadings sum to a positive number;
+# with class-specific loadings (fmm4) the rule is applied class by class,
+# because each class then has its own reflection. `pars` is a named vector
+# of free parameters; the reflected vector is returned.
+orient_factor <- function(pars, plan, indicators) {
+  if (!plan$factor) return(pars)
+  info <- parse_labels(names(pars), indicators)
+  is_lambda <- info$matrix %in% "lambda"
+  is_alpha <- info$matrix %in% "alpha"
+  if (plan$lambda_varying) {
+    for (ci in unique(stats::na.omit(info$class[is_lambda]))) {
+      sel <- is_lambda & info$class %in% ci
+      if (sum(pars[sel]) < 0) {
+        pars[sel] <- -pars[sel]
+        flip <- is_alpha & info$class %in% ci
+        pars[flip] <- -pars[flip]
+      }
+    }
+  } else if (sum(pars[is_lambda]) < 0) {
+    pars[is_lambda] <- -pars[is_lambda]
+    pars[is_alpha] <- -pars[is_alpha]
+  }
+  pars
 }
 
 # Per-run optimizer options. Stage 1 is an exploratory pass (no standard

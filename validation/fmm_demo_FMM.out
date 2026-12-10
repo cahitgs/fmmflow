@@ -5,7 +5,7 @@ MUTHEN & MUTHEN
 INPUT INSTRUCTIONS
 
   TITLE: FMM demo - 3-Class Factor Mixture;
-  DATA: FILE = "c:/Users/tekno/Desktop/FMM/fmm_demo.dat";
+  DATA: FILE = "fmm_demo.dat";
   VARIABLE:
     NAMES = id y1 y2 y3 y4 y5 y6 trueclass;
     USEVARIABLES = y1 y2 y3 y4 y5 y6;
@@ -101,7 +101,7 @@ Random Starts Specifications
   Random seed for generating random starts                       0
 
 Input data file(s)
-  c:/Users/tekno/Desktop/FMM/fmm_demo.dat
+  fmm_demo.dat
 Input data format  FREE
 
 

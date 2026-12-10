@@ -1,0 +1,74 @@
+fmmflow fit: fma, k = 3 (n = 700)
+  LL = -4943.218 | npar = 44 | AIC = 9974.44 | BIC = 10174.68 | aBIC = 10034.97
+  entropy = 0.999 | smallest class = 31.1% (n = 218) | min avg PP = 0.999
+  class proportions: 0.311, 0.330, 0.359
+  class counts:      218, 231, 251 (modal assignment)
+  converged:  yes (optimizer status: OK)
+  replicated: yes (best loglikelihood reached by 20 of 20 random final-stage starts)
+  admissible: yes
+
+fmmflow fit: fma, k = 3 (n = 700)
+  LL = -4943.218 | npar = 44 | AIC = 9974.44 | BIC = 10174.68 | aBIC = 10034.97
+  entropy = 0.999 | smallest class = 31.1% (n = 218) | min avg PP = 0.999
+  class proportions: 0.311, 0.330, 0.359
+  class counts:      218, 231, 251 (modal assignment)
+  converged:  yes (optimizer status: OK)
+  replicated: yes (best loglikelihood reached by 20 of 20 random final-stage starts)
+  admissible: yes
+
+Diagnostics of the final optimizer pass:
+  largest absolute gradient (loglikelihood scale): 2.7e-05
+  loglikelihood gain of a Newton step: 7.5e-13
+  information matrix positive definite: yes (condition number 53.4)
+  parameters at a bound: none
+
+Parameter estimates (reported class order):
+       label  matrix indicator class estimate    se se_robust
+   lambda_y1  lambda        y1    NA    0.812 0.029     0.028
+   lambda_y2  lambda        y2    NA    0.879 0.032     0.030
+   lambda_y3  lambda        y3    NA    0.761 0.028     0.027
+   lambda_y4  lambda        y4    NA    0.797 0.030     0.030
+   lambda_y5  lambda        y5    NA    0.840 0.030     0.029
+   lambda_y6  lambda        y6    NA    0.727 0.029     0.027
+  logitpi_c1 logitpi      <NA>     1   -0.141 0.093     0.093
+  logitpi_c2 logitpi      <NA>     2   -0.084 0.091     0.091
+    nu_y1_c1      nu        y1     1    2.160 0.063     0.064
+    nu_y2_c1      nu        y2     1    2.034 0.069     0.067
+    nu_y3_c1      nu        y3     1    3.215 0.061     0.061
+    nu_y4_c1      nu        y4     1    4.202 0.065     0.065
+    nu_y5_c1      nu        y5     1    5.389 0.066     0.068
+    nu_y6_c1      nu        y6     1    5.601 0.062     0.063
+    nu_y1_c2      nu        y1     2    3.772 0.064     0.063
+    nu_y2_c2      nu        y2     2    3.886 0.068     0.067
+    nu_y3_c2      nu        y3     2    3.769 0.060     0.059
+    nu_y4_c2      nu        y4     2    3.976 0.065     0.065
+    nu_y5_c2      nu        y5     2    3.830 0.065     0.059
+    nu_y6_c2      nu        y6     2    3.977 0.061     0.056
+    nu_y1_c3      nu        y1     3    5.558 0.060     0.060
+    nu_y2_c3      nu        y2     3    5.246 0.066     0.069
+    nu_y3_c3      nu        y3     3    4.007 0.057     0.058
+    nu_y4_c3      nu        y4     3    3.085 0.060     0.060
+    nu_y5_c3      nu        y5     3    2.293 0.061     0.064
+    nu_y6_c3      nu        y6     3    2.044 0.057     0.059
+ theta_y1_c1   theta        y1     1    0.210 0.025     0.026
+ theta_y2_c1   theta        y2     1    0.278 0.032     0.028
+ theta_y3_c1   theta        y3     1    0.239 0.027     0.026
+ theta_y4_c1   theta        y4     1    0.297 0.033     0.030
+ theta_y5_c1   theta        y5     1    0.237 0.028     0.027
+ theta_y6_c1   theta        y6     1    0.298 0.032     0.033
+ theta_y1_c2   theta        y1     2    0.272 0.031     0.031
+ theta_y2_c2   theta        y2     2    0.298 0.034     0.034
+ theta_y3_c2   theta        y3     2    0.250 0.028     0.024
+ theta_y4_c2   theta        y4     2    0.331 0.036     0.031
+ theta_y5_c2   theta        y5     2    0.275 0.031     0.033
+ theta_y6_c2   theta        y6     2    0.320 0.034     0.030
+ theta_y1_c3   theta        y1     3    0.258 0.028     0.029
+ theta_y2_c3   theta        y2     3    0.322 0.034     0.031
+ theta_y3_c3   theta        y3     3    0.233 0.025     0.027
+ theta_y4_c3   theta        y4     3    0.269 0.028     0.033
+ theta_y5_c3   theta        y5     3    0.235 0.027     0.028
+ theta_y6_c3   theta        y6     3    0.295 0.030     0.028
+
+Average posterior probability by assigned class:
+class1 class2 class3 
+ 1.000  0.999  1.000 

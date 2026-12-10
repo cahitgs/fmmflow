@@ -1,0 +1,796 @@
+Mplus VERSION 9.1.1
+MUTHEN & MUTHEN
+11/14/2026   6:04 PM
+
+INPUT INSTRUCTIONS
+
+  TITLE: lpa, varying residual variances, 4 class(es);
+  DATA: FILE = ../data.dat;
+  VARIABLE:
+    NAMES = id y1 y2 y3 y4 y5 y6 tclass;
+    USEVARIABLES = y1 y2 y3 y4 y5 y6;
+    IDVARIABLE = id;
+    MISSING = ALL (-999);
+    CLASSES = c(4);
+  ANALYSIS:
+    TYPE = MIXTURE;
+    ESTIMATOR = ML;
+    STARTS = 400 100;
+    STITERATIONS = 20;
+    PROCESSORS = 2;
+  MODEL:
+    %OVERALL%
+    %c#1%
+    [y1 y2 y3 y4 y5 y6];
+    y1 y2 y3 y4 y5 y6;
+    %c#2%
+    [y1 y2 y3 y4 y5 y6];
+    y1 y2 y3 y4 y5 y6;
+    %c#3%
+    [y1 y2 y3 y4 y5 y6];
+    y1 y2 y3 y4 y5 y6;
+    %c#4%
+    [y1 y2 y3 y4 y5 y6];
+    y1 y2 y3 y4 y5 y6;
+  OUTPUT: TECH1;
+
+
+
+*** WARNING in MODEL command
+  All variables are uncorrelated with all other variables within class.
+  Check that this is what is intended.
+   1 ERROR(S) FOUND IN THE INPUT INSTRUCTIONS
+   1 WARNING(S) FOUND IN THE INPUT INSTRUCTIONS
+
+
+
+lpa, varying residual variances, 4 class(es);
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 1
+Number of observations                                         800
+
+Number of dependent variables                                    6
+Number of independent variables                                  0
+Number of continuous latent variables                            0
+Number of categorical latent variables                           1
+
+Observed dependent variables
+
+  Continuous
+   Y1          Y2          Y3          Y4          Y5          Y6
+
+Categorical latent variables
+   C
+
+Variables with special functions
+
+  ID variable           ID
+
+Estimator                                                       ML
+Information matrix                                        OBSERVED
+Optimization Specifications for the Quasi-Newton Algorithm for
+Continuous Outcomes
+  Maximum number of iterations                                 100
+  Convergence criterion                                  0.100D-05
+Optimization Specifications for the EM Algorithm
+  Maximum number of iterations                                 500
+  Convergence criteria
+    Loglikelihood change                                 0.100D-06
+    Relative loglikelihood change                        0.100D-06
+    Derivative                                           0.100D-05
+Optimization Specifications for the M step of the EM Algorithm for
+Categorical Latent Variables
+  Number of M step iterations                                    1
+  M step convergence criterion                           0.100D-05
+  Basis for M step termination                           ITERATION
+Optimization Specifications for the M step of the EM Algorithm for
+Censored, Binary or Ordered Categorical (Ordinal), Unordered
+Categorical (Nominal) and Count Outcomes
+  Number of M step iterations                                    1
+  M step convergence criterion                           0.100D-05
+  Basis for M step termination                           ITERATION
+  Maximum value for logit thresholds                            15
+  Minimum value for logit thresholds                           -15
+  Minimum expected cell size for chi-square              0.100D-01
+Maximum number of iterations for H1                           2000
+Convergence criterion for H1                             0.100D-03
+Optimization algorithm                                         EMA
+Random Starts Specifications
+  Number of initial stage random starts                        400
+  Number of final stage optimizations                          100
+  Number of initial stage iterations                            20
+  Initial stage convergence criterion                    0.100D+01
+  Random starts scale                                    0.500D+01
+  Random seed for generating random starts                       0
+
+Input data file(s)
+  ../data.dat
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+     Number of missing data patterns            30
+     Number of y missing data patterns          30
+     Number of u missing data patterns           0
+
+
+COVARIANCE COVERAGE OF DATA
+
+Minimum covariance coverage value   0.100
+
+
+     PROPORTION OF DATA PRESENT FOR Y
+
+
+           Covariance Coverage
+              Y1            Y2            Y3            Y4            Y5
+              ________      ________      ________      ________      ________
+ Y1             0.899
+ Y2             0.800         0.895
+ Y3             0.806         0.804         0.902
+ Y4             0.804         0.799         0.806         0.895
+ Y5             0.795         0.794         0.802         0.789         0.889
+ Y6             0.820         0.810         0.815         0.818         0.802
+
+
+           Covariance Coverage
+              Y6
+              ________
+ Y6             0.906
+
+
+
+UNIVARIATE SAMPLE STATISTICS
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     Y1                    4.003      -0.059       0.008    0.14%       3.120      3.770      4.015
+             719.000       1.062       0.282       7.226    0.14%       4.271      4.831
+     Y2                    3.916      -0.020       0.750    0.14%       2.987      3.669      3.916
+             716.000       1.145      -0.102       7.435    0.14%       4.197      4.794
+     Y3                    3.706       0.019       1.140    0.14%       3.021      3.500      3.712
+             722.000       0.691      -0.086       6.183    0.14%       3.885      4.417
+     Y4                    3.644       0.082       0.976    0.14%       2.826      3.418      3.663
+             716.000       0.937      -0.019       7.004    0.14%       3.842      4.467
+     Y5                    3.573       0.016      -0.072    0.14%       2.720      3.292      3.554
+             711.000       1.076       0.001       6.889    0.14%       3.837      4.453
+     Y6                    3.553       0.150       0.805    0.14%       2.776      3.290      3.538
+             725.000       0.878      -0.130       6.263    0.14%       3.753      4.315
+
+RANDOM STARTS RESULTS RANKED FROM THE BEST TO THE WORST LOGLIKELIHOOD VALUES
+
+
+29 perturbed starting value run(s) did not converge or were rejected in the third stage.
+Final stage loglikelihood values at local maxima, seeds, and initial stage start numbers:
+
+           -4982.539  603842           61
+           -4982.539  377504           294
+           -4982.539  782821           272
+           -4982.539  783110           72
+           -4982.539  61587            400
+           -4982.539  217744           326
+           -4982.539  432148           30
+           -4982.539  966014           37
+           -4982.539  39136            226
+           -4982.539  68985            17
+           -4982.539  193042           316
+           -4982.539  622860           259
+           -4982.539  915107           54
+           -4982.539  354208           196
+           -4982.539  340112           126
+           -4982.539  440841           118
+           -4982.539  349562           359
+           -4982.539  81117            305
+           -4982.539  728038           177
+           -4982.539  284109           82
+           -4982.539  840078           203
+           -4982.539  507154           387
+           -4982.539  535804           111
+           -4982.539  458181           189
+           -4982.539  350608           334
+           -4982.539  654136           167
+           -4982.539  754100           56
+           -4982.539  926283           269
+           -4982.539  156536           245
+           -4982.539  50887            389
+           -4982.539  835767           210
+           -4982.539  374219           353
+           -4982.539  12477            155
+           -4982.539  285380           1
+           -4982.539  957392           79
+           -4982.539  614009           317
+           -4982.539  526324           178
+           -4982.539  443442           380
+           -4982.539  407168           44
+           -4982.539  345070           114
+           -4982.539  207896           25
+           -4982.539  168762           200
+           -4982.539  292884           103
+           -4982.539  960438           116
+           -4982.539  173440           328
+           -4982.539  259507           53
+           -4982.539  7959             256
+           -4982.539  544048           87
+           -4982.539  784664           75
+           -4982.539  210870           383
+           -4982.539  782200           84
+           -4982.539  281558           184
+           -4982.539  89970            223
+           -4982.539  415931           10
+           -4982.539  46437            153
+           -4982.539  246261           38
+           -4982.539  341041           34
+           -4982.539  967237           48
+           -4982.539  563002           360
+           -4982.539  253358           2
+           -4986.287  587946           120
+
+39 perturbed starting value run(s) did not converge or were rejected in the third stage.
+
+
+
+THE BEST LOGLIKELIHOOD VALUE HAS BEEN REPLICATED.  RERUN WITH AT LEAST TWICE THE
+RANDOM STARTS TO CHECK THAT THE BEST LOGLIKELIHOOD IS STILL OBTAINED AND REPLICATED.
+
+
+THE MODEL ESTIMATION TERMINATED NORMALLY
+
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       51
+
+Loglikelihood
+
+          H0 Value                       -4982.539
+
+Information Criteria
+
+          Akaike (AIC)                   10067.078
+          Bayesian (BIC)                 10305.993
+          Sample-Size Adjusted BIC       10144.040
+            (n* = (n + 2) / 24)
+
+
+
+FINAL CLASS COUNTS AND PROPORTIONS FOR THE LATENT CLASSES
+BASED ON THE ESTIMATED MODEL
+
+    Latent
+   Classes
+
+       1        209.58272          0.26198
+       2        259.40371          0.32425
+       3        205.57802          0.25697
+       4        125.43555          0.15679
+
+
+FINAL CLASS COUNTS AND PROPORTIONS FOR THE LATENT CLASSES
+BASED ON ESTIMATED POSTERIOR PROBABILITIES
+
+    Latent
+   Classes
+
+       1        209.58272          0.26198
+       2        259.40371          0.32425
+       3        205.57802          0.25697
+       4        125.43555          0.15679
+
+
+FINAL CLASS COUNTS AND PROPORTIONS FOR THE LATENT CLASSES
+BASED ON THEIR MOST LIKELY LATENT CLASS MEMBERSHIP
+
+Class Counts and Proportions
+
+    Latent
+   Classes
+
+       1              210          0.26250
+       2              265          0.33125
+       3              204          0.25500
+       4              121          0.15125
+
+
+CLASSIFICATION QUALITY
+
+     Entropy                         0.793
+
+
+Average Latent Class Probabilities for Most Likely Latent Class Membership (Row)
+by Latent Class (Column)
+
+           1        2        3        4
+
+    1   0.917    0.051    0.000    0.031
+    2   0.041    0.848    0.054    0.056
+    3   0.000    0.064    0.924    0.012
+    4   0.049    0.089    0.021    0.840
+
+
+Classification Probabilities for the Most Likely Latent Class Membership (Column)
+by Latent Class (Row)
+
+           1        2        3        4
+
+    1   0.919    0.052    0.000    0.028
+    2   0.041    0.867    0.050    0.042
+    3   0.000    0.070    0.917    0.012
+    4   0.053    0.118    0.019    0.811
+
+
+Logits for the Classification Probabilities for the Most Likely Latent Class Membership (Column)
+by Latent Class (Row)
+
+              1        2        3        4
+
+    1      3.475    0.609   -9.627    0.000
+    2     -0.002    3.038    0.192    0.000
+    3     -7.253    1.729    4.299    0.000
+    4     -2.735   -1.930   -3.757    0.000
+
+
+MODEL RESULTS
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+Latent Class 1
+
+ Means
+    Y1                 3.092      0.078     39.607      0.000
+    Y2                 2.972      0.075     39.549      0.000
+    Y3                 2.901      0.054     53.772      0.000
+    Y4                 2.576      0.060     43.125      0.000
+    Y5                 2.509      0.063     39.597      0.000
+    Y6                 2.669      0.055     48.578      0.000
+
+ Variances
+    Y1                 0.688      0.078      8.825      0.000
+    Y2                 0.649      0.071      9.106      0.000
+    Y3                 0.355      0.041      8.693      0.000
+    Y4                 0.357      0.042      8.414      0.000
+    Y5                 0.498      0.057      8.782      0.000
+    Y6                 0.417      0.047      8.790      0.000
+
+Latent Class 2
+
+ Means
+    Y1                 4.328      0.071     61.026      0.000
+    Y2                 4.255      0.081     52.618      0.000
+    Y3                 3.837      0.067     57.537      0.000
+    Y4                 3.636      0.071     51.285      0.000
+    Y5                 3.385      0.084     40.391      0.000
+    Y6                 3.335      0.076     44.166      0.000
+
+ Variances
+    Y1                 0.324      0.041      7.824      0.000
+    Y2                 0.425      0.049      8.666      0.000
+    Y3                 0.252      0.029      8.558      0.000
+    Y4                 0.302      0.037      8.151      0.000
+    Y5                 0.333      0.047      7.074      0.000
+    Y6                 0.330      0.043      7.703      0.000
+
+Latent Class 3
+
+ Means
+    Y1                 4.949      0.067     73.388      0.000
+    Y2                 4.932      0.063     77.876      0.000
+    Y3                 4.571      0.052     87.432      0.000
+    Y4                 4.716      0.070     67.112      0.000
+    Y5                 4.667      0.079     58.789      0.000
+    Y6                 4.460      0.079     56.779      0.000
+
+ Variances
+    Y1                 0.662      0.077      8.630      0.000
+    Y2                 0.561      0.063      8.910      0.000
+    Y3                 0.357      0.042      8.467      0.000
+    Y4                 0.416      0.048      8.737      0.000
+    Y5                 0.469      0.055      8.480      0.000
+    Y6                 0.527      0.060      8.827      0.000
+
+Latent Class 4
+
+ Means
+    Y1                 3.278      0.092     35.510      0.000
+    Y2                 3.146      0.093     33.737      0.000
+    Y3                 3.401      0.071     48.202      0.000
+    Y4                 3.670      0.067     54.587      0.000
+    Y5                 4.013      0.083     48.086      0.000
+    Y6                 4.049      0.079     51.025      0.000
+
+ Variances
+    Y1                 0.299      0.058      5.115      0.000
+    Y2                 0.376      0.060      6.260      0.000
+    Y3                 0.259      0.048      5.418      0.000
+    Y4                 0.260      0.048      5.461      0.000
+    Y5                 0.405      0.065      6.266      0.000
+    Y6                 0.359      0.062      5.798      0.000
+
+Categorical Latent Variables
+
+ Means
+    C#1                0.513      0.172      2.976      0.003
+    C#2                0.727      0.199      3.652      0.000
+    C#3                0.494      0.183      2.704      0.007
+
+
+QUALITY OF NUMERICAL RESULTS
+
+     Condition Number for the Information Matrix              0.327E-02
+       (ratio of smallest to largest eigenvalue)
+
+
+LATENT CLASS INDICATOR MEANS AND PROBABILITIES FOR EACH LATENT CLASS
+
+     MEAN/PROBABILITY PROFILES FOR C
+                       Latent class
+                     1      2      3      4
+     Y1            3.092  4.328  4.949  3.278
+     Y2            2.972  4.255  4.932  3.146
+     Y3            2.901  3.837  4.571  3.401
+     Y4            2.576  3.636  4.716  3.670
+     Y5            2.509  3.385  4.667  4.013
+     Y6            2.669  3.335  4.460  4.049
+
+
+EQUALITY TESTS OF MEANS ACROSS THE LATENT CLASSES
+
+                    Chi-Square     P-Value   Degrees of Freedom
+
+
+Y1
+  Overall test        543.158      0.000        3
+  Class 1 vs. 2       216.306      0.000        1
+  Class 1 vs. 3       370.498      0.000        1
+  Class 1 vs. 4         2.272      0.132        1
+  Class 2 vs. 3        48.799      0.000        1
+  Class 2 vs. 4        94.149      0.000        1
+  Class 3 vs. 4       222.128      0.000        1
+
+Y2
+  Overall test        668.553      0.000        3
+  Class 1 vs. 2       214.146      0.000        1
+  Class 1 vs. 3       444.711      0.000        1
+  Class 1 vs. 4         2.066      0.151        1
+  Class 2 vs. 3        50.155      0.000        1
+  Class 2 vs. 4       105.151      0.000        1
+  Class 3 vs. 4       267.769      0.000        1
+
+Y3
+  Overall test        618.950      0.000        3
+  Class 1 vs. 2       181.302      0.000        1
+  Class 1 vs. 3       583.811      0.000        1
+  Class 1 vs. 4        31.609      0.000        1
+  Class 2 vs. 3       105.058      0.000        1
+  Class 2 vs. 4        20.116      0.000        1
+  Class 3 vs. 4       183.749      0.000        1
+
+Y4
+  Overall test        794.672      0.000        3
+  Class 1 vs. 2       199.637      0.000        1
+  Class 1 vs. 3       750.889      0.000        1
+  Class 1 vs. 4       165.946      0.000        1
+  Class 2 vs. 3       245.772      0.000        1
+  Class 2 vs. 4         0.102      0.749        1
+  Class 3 vs. 4       110.173      0.000        1
+
+Y5
+  Overall test        745.328      0.000        3
+  Class 1 vs. 2        87.460      0.000        1
+  Class 1 vs. 3       552.196      0.000        1
+  Class 1 vs. 4       221.799      0.000        1
+  Class 2 vs. 3       301.103      0.000        1
+  Class 2 vs. 4        23.913      0.000        1
+  Class 3 vs. 4        28.509      0.000        1
+
+Y6
+  Overall test        580.334      0.000        3
+  Class 1 vs. 2        54.711      0.000        1
+  Class 1 vs. 3       381.378      0.000        1
+  Class 1 vs. 4       231.038      0.000        1
+  Class 2 vs. 3       212.938      0.000        1
+  Class 2 vs. 4        37.531      0.000        1
+  Class 3 vs. 4        12.317      0.000        1
+
+
+TECHNICAL 1 OUTPUT
+
+
+     PARAMETER SPECIFICATION FOR LATENT CLASS 1
+
+
+           NU
+              Y1            Y2            Y3            Y4            Y5
+              ________      ________      ________      ________      ________
+                    1             2             3             4             5
+
+
+           NU
+              Y6
+              ________
+                    6
+
+
+           THETA
+              Y1            Y2            Y3            Y4            Y5
+              ________      ________      ________      ________      ________
+ Y1                 7
+ Y2                 0             8
+ Y3                 0             0             9
+ Y4                 0             0             0            10
+ Y5                 0             0             0             0            11
+ Y6                 0             0             0             0             0
+
+
+           THETA
+              Y6
+              ________
+ Y6                12
+
+
+     PARAMETER SPECIFICATION FOR LATENT CLASS 2
+
+
+           NU
+              Y1            Y2            Y3            Y4            Y5
+              ________      ________      ________      ________      ________
+                   13            14            15            16            17
+
+
+           NU
+              Y6
+              ________
+                   18
+
+
+           THETA
+              Y1            Y2            Y3            Y4            Y5
+              ________      ________      ________      ________      ________
+ Y1                19
+ Y2                 0            20
+ Y3                 0             0            21
+ Y4                 0             0             0            22
+ Y5                 0             0             0             0            23
+ Y6                 0             0             0             0             0
+
+
+           THETA
+              Y6
+              ________
+ Y6                24
+
+
+     PARAMETER SPECIFICATION FOR LATENT CLASS 3
+
+
+           NU
+              Y1            Y2            Y3            Y4            Y5
+              ________      ________      ________      ________      ________
+                   25            26            27            28            29
+
+
+           NU
+              Y6
+              ________
+                   30
+
+
+           THETA
+              Y1            Y2            Y3            Y4            Y5
+              ________      ________      ________      ________      ________
+ Y1                31
+ Y2                 0            32
+ Y3                 0             0            33
+ Y4                 0             0             0            34
+ Y5                 0             0             0             0            35
+ Y6                 0             0             0             0             0
+
+
+           THETA
+              Y6
+              ________
+ Y6                36
+
+
+     PARAMETER SPECIFICATION FOR LATENT CLASS 4
+
+
+           NU
+              Y1            Y2            Y3            Y4            Y5
+              ________      ________      ________      ________      ________
+                   37            38            39            40            41
+
+
+           NU
+              Y6
+              ________
+                   42
+
+
+           THETA
+              Y1            Y2            Y3            Y4            Y5
+              ________      ________      ________      ________      ________
+ Y1                43
+ Y2                 0            44
+ Y3                 0             0            45
+ Y4                 0             0             0            46
+ Y5                 0             0             0             0            47
+ Y6                 0             0             0             0             0
+
+
+           THETA
+              Y6
+              ________
+ Y6                48
+
+
+     PARAMETER SPECIFICATION FOR LATENT CLASS REGRESSION MODEL PART
+
+
+           ALPHA(C)
+              C#1           C#2           C#3           C#4
+              ________      ________      ________      ________
+                   49            50            51             0
+
+
+     STARTING VALUES FOR LATENT CLASS 1
+
+
+           NU
+              Y1            Y2            Y3            Y4            Y5
+              ________      ________      ________      ________      ________
+                2.973         2.846         2.875         2.676         2.536
+
+
+           NU
+              Y6
+              ________
+                2.616
+
+
+           THETA
+              Y1            Y2            Y3            Y4            Y5
+              ________      ________      ________      ________      ________
+ Y1             0.531
+ Y2             0.000         0.572
+ Y3             0.000         0.000         0.345
+ Y4             0.000         0.000         0.000         0.469
+ Y5             0.000         0.000         0.000         0.000         0.538
+ Y6             0.000         0.000         0.000         0.000         0.000
+
+
+           THETA
+              Y6
+              ________
+ Y6             0.439
+
+
+     STARTING VALUES FOR LATENT CLASS 2
+
+
+           NU
+              Y1            Y2            Y3            Y4            Y5
+              ________      ________      ________      ________      ________
+                4.003         3.916         3.706         3.644         3.573
+
+
+           NU
+              Y6
+              ________
+                3.553
+
+
+           THETA
+              Y1            Y2            Y3            Y4            Y5
+              ________      ________      ________      ________      ________
+ Y1             0.531
+ Y2             0.000         0.572
+ Y3             0.000         0.000         0.345
+ Y4             0.000         0.000         0.000         0.469
+ Y5             0.000         0.000         0.000         0.000         0.538
+ Y6             0.000         0.000         0.000         0.000         0.000
+
+
+           THETA
+              Y6
+              ________
+ Y6             0.439
+
+
+     STARTING VALUES FOR LATENT CLASS 3
+
+
+           NU
+              Y1            Y2            Y3            Y4            Y5
+              ________      ________      ________      ________      ________
+                4.003         3.916         3.706         3.644         3.573
+
+
+           NU
+              Y6
+              ________
+                3.553
+
+
+           THETA
+              Y1            Y2            Y3            Y4            Y5
+              ________      ________      ________      ________      ________
+ Y1             0.531
+ Y2             0.000         0.572
+ Y3             0.000         0.000         0.345
+ Y4             0.000         0.000         0.000         0.469
+ Y5             0.000         0.000         0.000         0.000         0.538
+ Y6             0.000         0.000         0.000         0.000         0.000
+
+
+           THETA
+              Y6
+              ________
+ Y6             0.439
+
+
+     STARTING VALUES FOR LATENT CLASS 4
+
+
+           NU
+              Y1            Y2            Y3            Y4            Y5
+              ________      ________      ________      ________      ________
+                5.034         4.986         4.537         4.612         4.610
+
+
+           NU
+              Y6
+              ________
+                4.490
+
+
+           THETA
+              Y1            Y2            Y3            Y4            Y5
+              ________      ________      ________      ________      ________
+ Y1             0.531
+ Y2             0.000         0.572
+ Y3             0.000         0.000         0.345
+ Y4             0.000         0.000         0.000         0.469
+ Y5             0.000         0.000         0.000         0.000         0.538
+ Y6             0.000         0.000         0.000         0.000         0.000
+
+
+           THETA
+              Y6
+              ________
+ Y6             0.439
+
+
+     STARTING VALUES FOR LATENT CLASS REGRESSION MODEL PART
+
+
+           ALPHA(C)
+              C#1           C#2           C#3           C#4
+              ________      ________      ________      ________
+                0.000         0.000         0.000         0.000
+
+
+     Beginning Time:  18:04:23
+        Ending Time:  18:05:17
+       Elapsed Time:  00:00:54
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2026 Muthen & Muthen

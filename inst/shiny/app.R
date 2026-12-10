@@ -18,11 +18,11 @@ app_theme <- if (requireNamespace("bslib", quietly = TRUE)) {
 }
 
 preset_choices <- c(
-  "FMA (factor mixture, class-varying intercepts)" = "fma",
-  "FMM-1 (invariant measurement, class-varying factor means)" = "fmm1",
-  "FMM-2 (FMM-1 + class-varying factor variances)" = "fmm2",
-  "FMM-3 (class-varying intercepts, invariant residuals)" = "fmm3",
-  "FMM-4 (fully class-varying measurement)" = "fmm4",
+  "FMA (factor mixture, class-specific intercepts)" = "fma",
+  "FMM-1 (invariant measurement, class-specific factor means)" = "fmm1",
+  "FMM-2 (FMM-1 + class-specific factor variances)" = "fmm2",
+  "FMM-3 (class-specific intercepts, equal residual variances)" = "fmm3",
+  "FMM-4 (class-specific loadings and intercepts)" = "fmm4",
   "LPA (latent profile analysis, no factor)" = "lpa"
 )
 
@@ -81,22 +81,25 @@ ui <- navbarPage(
         width = 4,
         selectInput("preset", "Model preset", preset_choices, selected = "fma"),
         radioButtons("residuals", "Residual variances", inline = TRUE,
-                     c("Class-varying" = "varying", "Equal" = "equal")),
+                     c("Class-specific" = "varying", "Equal" = "equal")),
         sliderInput("classes", "Class counts to fit (k)", min = 1, max = 8,
                     value = c(1, 4), step = 1),
         checkboxInput("with_lpa", "Also fit an LPA baseline for comparison",
                       TRUE),
-        numericInput("n_initial", "Random starts (initial stage)", 16,
-                     min = 1, max = 500),
-        numericInput("n_final", "Random starts (final stage)", 4,
-                     min = 1, max = 100),
+        numericInput("n_initial", "Random starts (initial stage)", 100,
+                     min = 1, max = 2000),
+        numericInput("n_final", "Random starts (final stage)", 10,
+                     min = 1, max = 200),
         numericInput("seed", "Seed", 1, min = 1, max = 1e6),
         radioButtons("na_action", "Missing data", inline = TRUE,
                      c("FIML" = "fiml", "Listwise" = "listwise")),
         actionButton("fit", "Fit models", class = "btn-primary btn-lg"),
-        helpText("Runtime grows with k, starts, and sample size. For final ",
-                 "reporting, use generous starts (e.g. 60/15) and confirm ",
-                 "that the best loglikelihood replicated.")
+        helpText("Runtime grows with k, starts, and sample size. A ",
+                 "solution counts as replicated when at least three ",
+                 "random final-stage starts reach the best loglikelihood; for ",
+                 "final reporting use generous starts (e.g. 200/20) and ",
+                 "check the replicated and admissible columns of the ",
+                 "results table.")
       ),
       mainPanel(
         width = 8,
@@ -174,12 +177,23 @@ ui <- navbarPage(
         width = 4,
         numericInput("blrt_nboot", "Bootstrap replicates", 19, min = 5,
                      max = 999),
+        numericInput("blrt_initial", "Starts per bootstrap fit (initial stage)",
+                     40, min = 1, max = 500),
+        numericInput("blrt_final", "Starts per bootstrap fit (final stage)",
+                     8, min = 1, max = 100),
         numericInput("blrt_seed", "Seed", 1, min = 1, max = 1e6),
         actionButton("run_blrt", "Run BLRT", class = "btn-warning"),
         helpText("Parametric bootstrapped LRT of k vs k - 1 for every ",
                  "consecutive pair in the fitted run. Each replicate refits ",
-                 "two mixture models: this is slow. Use 99+ replicates for ",
-                 "publication.")
+                 "two mixture models: this is slow. 99 replicates are enough ",
+                 "to explore; use 499 or 999 for a final report. A bootstrap draw whose fits are not ",
+                 "replicated is refitted with doubled starts; draws that ",
+                 "stay unreplicated are counted in the table. The test is ",
+                 "informative only when both observed solutions are ",
+                 "replicated and admissible. With class-specific residual ",
+                 "variances and more classes than the data support they ",
+                 "usually are not; if equal residual variances are tenable, ",
+                 "the number of classes can be tested with them.")
       ),
       mainPanel(
         width = 8,
@@ -198,8 +212,11 @@ ui <- navbarPage(
       "LPA/FMM presets, Mplus-style multiple random starts, class ",
       "enumeration, information criteria, entropy and classification ",
       "diagnostics, bootstrapped LRT, and posterior classification."),
-    p("Estimation is maximum likelihood (OpenMx). Mplus MLR yields the same ",
-      "loglikelihood and point estimates; only standard errors differ."),
+    p("Estimation is maximum likelihood: an EM search over many random ",
+      "starts, and a final pass of the OpenMx optimizer at the best solution. ",
+      "Two standard errors are reported for every parameter: the ",
+      "maximum-likelihood one and a robust (sandwich) one, the estimator ",
+      "that Mplus reports under ESTIMATOR = MLR."),
     p("See the package vignette for the methodology: ",
       code('vignette("fmmflow-workflow")'))
   )
@@ -373,8 +390,17 @@ server <- function(input, output, session) {
           sprintf("Failed: k = %s.", paste(rv$run$failed, collapse = ", "))
         },
         sprintf("Best BIC at k = %d.", tab$k[which.min(tab$BIC)]),
-        if (any(tab$best_ll_reps <= 1)) {
-          "Warning: best loglikelihood not replicated for at least one k - increase starts."
+        if (any(!tab$converged)) {
+          sprintf("Warning: the optimizer did not converge for k = %s.",
+                  paste(tab$k[!tab$converged], collapse = ", "))
+        },
+        if (any(!tab$replicated)) {
+          sprintf("Warning: best loglikelihood not replicated for k = %s - increase starts.",
+                  paste(tab$k[!tab$replicated], collapse = ", "))
+        },
+        if (any(!tab$admissible)) {
+          sprintf("Warning: solution not admissible for k = %s - see the warnings column.",
+                  paste(tab$k[!tab$admissible], collapse = ", "))
         },
         if (!is.null(rv$lpa)) "LPA baseline fitted for comparison."),
       collapse = "\n")
@@ -399,7 +425,8 @@ server <- function(input, output, session) {
   })
 
   output$fit_table <- DT::renderDT({
-    DT::datatable(num_round(full_table()),
+    # nowrap: a long entry in the warnings column must not stretch its row
+    DT::datatable(num_round(full_table()), class = "display nowrap",
                   options = list(scrollX = TRUE, pageLength = 20),
                   rownames = FALSE)
   })
@@ -476,29 +503,44 @@ server <- function(input, output, session) {
       return()
     }
     rv$blrt_note <- "Running..."
+    # blrt() warns when a test should not be taken at face value (an observed
+    # solution that is not replicated or not admissible; sensitivity values
+    # of p that disagree). The warnings are collected and shown under the table.
+    warned <- character(0)
     rv$blrt <- withProgress(
       message = "Bootstrapped LRT (this is slow)", value = 0.3, {
         tryCatch(
-          suppressWarnings(blrt(rv$run, n_boot = input$blrt_nboot,
-                                seed = input$blrt_seed, verbose = FALSE,
-                                starts = fmm_starts(4, 1,
-                                                    seed = input$blrt_seed))),
+          withCallingHandlers(
+            blrt(rv$run, n_boot = input$blrt_nboot, seed = input$blrt_seed,
+                 verbose = FALSE,
+                 starts = fmm_starts(input$blrt_initial, input$blrt_final)),
+            warning = function(w) {
+              warned <<- c(warned, conditionMessage(w))
+              invokeRestart("muffleWarning")
+            }),
           error = function(e) e)
       })
     if (inherits(rv$blrt, "error")) {
       rv$blrt_note <- paste("BLRT failed:", conditionMessage(rv$blrt))
       rv$blrt <- NULL
     } else {
-      rv$blrt_note <- sprintf(
-        "p = (1 + #bootstrap T >= observed T) / (n used + 1); %d replicates requested.",
-        input$blrt_nboot)
+      rv$blrt_note <- paste(c(
+        sprintf("p = (1 + #bootstrap T >= observed T) / (n used + 1); %d replicates requested.",
+                input$blrt_nboot),
+        "n_nonreplicated: draws in which a model was not replicated after refitting.",
+        "n_inadmissible: draws in which the larger model had a variance at its bound or an empty class.",
+        "p_lower, p_upper: sensitivity values, not bounds: p if every unreplicated",
+        "draw is moved by refit_gain_max, the largest change in T that a refit",
+        "produced. T_boot_max: largest bootstrap T.",
+        if (length(warned)) c("", "Warnings:", paste0("  - ", unique(warned)))),
+        collapse = "\n")
     }
   })
 
   output$blrt_table <- DT::renderDT({
     req(rv$blrt)
     DT::datatable(num_round(as.data.frame(rv$blrt), 3),
-                  options = list(dom = "t"), rownames = FALSE)
+                  options = list(dom = "t", scrollX = TRUE), rownames = FALSE)
   })
   output$blrt_note <- renderText(rv$blrt_note)
 }

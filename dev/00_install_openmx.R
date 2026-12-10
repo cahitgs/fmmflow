@@ -14,7 +14,7 @@
 #
 # IMPORTANT: do not let update.packages() bump RcppParallel while pinned.
 
-lib <- "C:/Users/tekno/AppData/Local/R/win-library/4.6"
+lib <- .libPaths()[1L]    # the user library
 locks <- list.files(lib, "^00LOCK", full.names = TRUE)
 if (length(locks)) unlink(locks, recursive = TRUE, force = TRUE)
 

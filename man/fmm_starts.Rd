@@ -11,31 +11,59 @@ fmm_starts(
   perturb = 0.5,
   seed = NULL,
   try_hard = TRUE,
-  ll_tol = 0.001
+  ll_tol = 0.001,
+  min_reps = 3L,
+  stage1 = c("auto", "em", "optimizer"),
+  em_iter = 50L,
+  em_max_iter = 3000L
 )
 }
 \arguments{
 \item{n_initial}{Number of stage-1 random starts (first Mplus \code{STARTS}
 number). Start 1 is always the unperturbed, k-means-anchored base set;
 the remaining starts rotate between exemplar, uniform-range, and
-perturbed k-means anchors.}
+perturbed k-means anchors. An anchor places the classes through their
+intercepts; for \code{fmm1} and \code{fmm2}, whose intercepts are invariant, it
+places them along the factor (factor means, and for the uniform anchor
+of \code{fmm2} the factor variances as well).}
 
-\item{n_final}{Number of best stage-1 solutions polished in stage 2.}
+\item{n_final}{Number of best random stage-1 solutions polished in stage
+2. Starts that are not random (see \code{nest_from} and \code{init} in
+\code{\link[=fit_fmm_single]{fit_fmm_single()}}) are polished in addition and do not count toward
+replication.}
 
-\item{iter_initial}{Major-iteration ceiling for stage-1 runs (a floor of
-500 is enforced; slow-converging basins must not be filtered out by a
-tight cap).}
+\item{iter_initial}{Major-iteration ceiling for first-stage runs of the
+optimizer engine (a floor of 500 is enforced; slow-converging basins
+must not be filtered out by a tight cap).}
 
 \item{perturb}{Scale multiplier for random perturbation of starting values.}
 
 \item{seed}{Master seed; per-start seeds are derived from it and logged, so
 any single start can be reproduced exactly.}
 
-\item{try_hard}{If \code{TRUE}, run \code{\link[OpenMx:mxTryHard]{OpenMx::mxTryHard()}} on the winner when no
-start converged cleanly.}
+\item{try_hard}{If \code{TRUE} (default), a final pass that does not end with
+a converged optimizer status is repeated from its end point, at most
+twice. (Versions 0.1.x called \code{\link[OpenMx:mxTryHard]{OpenMx::mxTryHard()}} here, whose
+randomly perturbed restarts could take many minutes on a degenerate
+solution.)}
 
 \item{ll_tol}{Tolerance used when counting how many final-stage starts
-replicated the best -2 loglikelihood.}
+replicated the best solution. It is applied to -2 times the
+loglikelihood, so the default of 0.001 corresponds to 0.0005 in
+loglikelihood units.}
+
+\item{min_reps}{Number of random final-stage starts that must reach the
+best loglikelihood (within \code{ll_tol}) before a solution is flagged as
+replicated. The default of 3 follows Morin and Litalien (2019); it can
+only be met when \code{n_final} is at least \code{min_reps}.}
+
+\item{stage1}{Search engine: \code{"auto"} (default), \code{"em"}, or
+\code{"optimizer"}; see above.}
+
+\item{em_iter}{Number of EM iterations given to every start in the first
+stage.}
+
+\item{em_max_iter}{Ceiling on EM steps in the second stage.}
 }
 \value{
 An object of class \code{fmm_starts}.
@@ -47,15 +75,38 @@ local optima (the Mplus \code{STARTS} strategy). \code{fmm_starts()} bundles the
 settings used by \code{\link[=fit_fmm]{fit_fmm()}} and \code{\link[=fit_fmm_single]{fit_fmm_single()}}.
 }
 \details{
-Estimation runs in two stages: \code{n_initial} perturbed starts are run at
-full optimizer precision (default tolerances and a generous
-major-iteration ceiling; only standard errors are skipped), then the
-best \code{n_final} solutions are polished to full convergence, and standard
-errors are computed once for the winner. Stage-1 runs are deliberately
-not tolerance-loosened: near wide-variance basins the surface is flat,
-and early stopping would rank those starts badly and filter the global
-optimum out of stage 2.
+Estimation runs in two search stages and a final pass. In the first
+stage \code{n_initial} random starting-value sets are each run for a while;
+in the second the best \code{n_final} of them are run to convergence, and the
+number of them that end at the best loglikelihood is the replication
+count. The
+final pass starts the optimizer ('OpenMx') at the best solution and
+produces the reported estimates; the information matrix and the standard
+errors are then computed from the casewise scores (see
+\code{\link[=fit_fmm_single]{fit_fmm_single()}}).
+
+Two engines can run the search (\code{stage1}):
+\itemize{
+\item \code{"em"}: the EM algorithm. Its M-steps are in closed form for these
+models, so a start costs little: \code{em_iter} EM iterations in the first
+stage, and EM to convergence in the second, accelerated by SQUAREM
+(Varadhan & Roland, 2008) and stopped when an EM step no longer moves
+any parameter. A second-stage run that has not converged within
+\code{em_max_iter} EM steps is finished by the optimizer.
+\item \code{"optimizer"}: the optimizer itself, at full precision in both
+stages (default tolerances and a generous major-iteration ceiling;
+only standard errors are skipped). This is the search used by fmmflow
+0.1.x. A start costs many times more, because the optimizer
+differentiates the loglikelihood numerically.
+}
+
+The default, \code{"auto"}, is the EM search.
 }
 \examples{
 fmm_starts(n_initial = 24, n_final = 6, seed = 123)
+}
+\references{
+Varadhan, R., & Roland, C. (2008). Simple and globally convergent methods
+for accelerating the convergence of any EM algorithm. \emph{Scandinavian
+Journal of Statistics, 35}(2), 335-353.
 }

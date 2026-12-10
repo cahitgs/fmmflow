@@ -1,0 +1,8 @@
+"quantity","values_compared","max_abs_difference"
+"loglikelihood",1,0
+"classification probabilities",9,0.000457797800017114
+"BCH weights",2400,0.000492975730876255
+"BCH class means",3,0.000221277413609888
+"BCH standard errors",3,0.000305622020985337
+"three-step coefficients",4,0.000467403390181476
+"three-step standard errors",4,0.00495945131195066

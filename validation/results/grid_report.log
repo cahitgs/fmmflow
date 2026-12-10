@@ -1,0 +1,97 @@
+Mplus 9.1.1 vs fmmflow 0.2.0 | fitted 2026-11-20 15:25 | 200 / 20 starts | 8 processes
+fmmflow: 192 model fits in 11.6 min; 156 distinct models (with one class the eight specifications are two models)
+
+By condition, distinct models (discrepancies: largest over the comparable models with the same loglikelihood):
+ condition models npar_equal comparable same_ll max_d_prop max_d_mean max_d_cov max_d_entropy max_d_scaling n_est max_d_est max_d_se_ml max_rel_d_se_ml max_d_se_robust max_rel_d_se_robust n_posterior max_d_posterior min_modal_agreement
+      easy     26         26         22      22   5.66e-06    0.00241   0.00130      0.000491         0e+00    22  0.000500    0.000499         0.00193        0.000500             0.00184          20        0.000519               0.999
+  moderate     26         25         20      20   5.54e-06    0.00324   0.00115      0.000462         0e+00    20  0.000499    0.000499         0.00185        0.000498             0.00190          18        0.000506               0.999
+   missing     26         25         19      19   4.88e-06    0.00182   0.00123      0.000451         0e+00    19  0.000500    0.000499         0.00189        0.000499             0.00191          17        0.000514               0.999
+   varying     26         26         22      22   2.17e-05    0.00288   0.00123      0.000473         8e-04    22  0.000711    0.000584         0.00197        0.001518             0.00170          20        0.000541               0.999
+ nonnormal     26         26         17      17   4.96e-06    0.00156   0.00186      0.000457         0e+00    17  0.000504    0.000500         0.00175        0.000504             0.00176          15        0.000516               1.000
+    factor     26         25         17      17   6.55e-06    0.00222   0.00116      0.000488         0e+00    17  0.000498    0.000500         0.00192        0.000499             0.00192          15        0.000526               0.999
+       all    156        153        117     117   2.17e-05    0.00324   0.00186      0.000491         8e-04   117  0.000711    0.000584         0.00197        0.001518             0.00192         105        0.000541               0.999
+  mixtures    144        141        105     105   2.17e-05    0.00324   0.00186      0.000491         8e-04   105  0.000711    0.000584         0.00197        0.001518             0.00192         105        0.000541               0.999
+
+By specification (one-class models are counted under the first specification that contains them):
+ specification models comparable same_ll n_est max_d_est max_rel_d_se_ml max_rel_d_se_robust max_d_scaling max_d_posterior
+   lpa varying     24         23      23    23  0.000504         0.00171             0.00180         0e+00        0.000523
+     lpa equal     18         17      17    17  0.000503         0.00155             0.00156         0e+00        0.000526
+    fmm1 equal     24         21      21    21  0.000711         0.00193             0.00176         0e+00        0.000541
+    fmm2 equal     18          4       4     4  0.000496         0.00151             0.00155         0e+00        0.000500
+    fmm3 equal     18         16      16    16  0.000499         0.00188             0.00191         0e+00        0.000511
+  fmm4 varying     18          9       9     9  0.000498         0.00189             0.00190         0e+00        0.000517
+    fmm4 equal     18         14      14    14  0.000499         0.00197             0.00160         8e-04        0.000510
+   fma varying     18         13      13    13  0.000500         0.00192             0.00192         0e+00        0.000501
+
+Mixtures (k >= 2) by specification and number of classes: comparable / models
+              
+               2 3 4
+  fma varying  6 5 2
+  fmm1 equal   6 4 5
+  fmm2 equal   4 0 0
+  fmm3 equal   6 6 4
+  fmm4 equal   6 5 3
+  fmm4 varying 6 2 1
+  lpa equal    6 6 5
+  lpa varying  6 6 5
+
+Comparable models whose loglikelihood differs at three decimals:
+[1] condition           model               residuals           k                   ll_mplus            ll_fmmflow          d_ll                mplus_best_of_final fmmflow_reps       
+<0 rows> (or 0-length row.names)
+
+Mixtures for which Mplus reports a replicated and proper solution: 112. fmmflow loglikelihood identical at three decimals in 111, lower in 0, higher in 1.
+ condition model residuals k  ll_mplus ll_fmmflow   d_ll fmmflow_reps fmmflow_converged fmmflow_replicated fmmflow_admissible comparable
+ nonnormal   lpa   varying 4 -5560.212  -5554.872 5.3397            8             FALSE               TRUE              FALSE      FALSE
+
+Distinct models that are not comparable, by what each program reports:
+                                            fmmflow
+Mplus                                        converged, replicated, admissible inadmissible not converged not replicated
+  did not terminate                                                          1            2             0              0
+  negative variance or non-positive-definite                                 2           22             1              0
+  replicated and proper                                                      0            2             0              5
+  standard-error warning                                                     4            0             0              0
+Of the 39, 27 have more classes than the population that generated the data.
+
+ condition model residuals k d_ll     reason                                                                                                                                                                                       
+ easy      fmm2  equal     3  -5.2356 Mplus: not replicated; non-positive-definite matrix; negative variance                                                                                                                       
+ easy      fmm2  equal     4  -4.4209 Mplus: not replicated; non-positive-definite matrix; negative variance | fmmflow: best loglikelihood replicated only 2 time(s), fewer than the 3 required; consider more sta                 
+ easy      fmm4  varying   4  -3.2696 Mplus: non-positive-definite matrix; negative variance; parameter fixed | fmmflow: first-order optimality conditions not met (red); best loglikelihood not replicated; consid                
+ easy      fma   varying   4   2.4262 Mplus: non-positive-definite matrix; negative variance | fmmflow: first-order optimality conditions not met (red); best loglikelihood not replicated; consid                                 
+ moderate  fmm2  equal     2  -0.8898 Mplus: not replicated; non-positive-definite matrix; negative variance | fmmflow: best loglikelihood not replicated; consider more starts; factor variance at its lower boun                 
+ moderate  fmm2  equal     3  -4.7646 Mplus: non-positive-definite matrix; negative variance; parameter fixed | fmmflow: factor variance at its lower bound (class 1); information matrix not positive definite                    
+ moderate  fmm2  equal     4  -5.8001 Mplus: not replicated; non-positive-definite matrix; negative variance; parameter fixed | fmmflow: best loglikelihood not replicated; consider more starts; factor variance at its lower boun
+ moderate  fmm4  varying   3   4.4998 Mplus: not replicated; non-positive-definite matrix; negative variance; SE warning | fmmflow: first-order optimality conditions not met (red); best loglikelihood not replicated; consid     
+ moderate  fmm4  varying   4  11.2596 Mplus: not replicated; non-positive-definite matrix; negative variance; SE warning | fmmflow: first-order optimality conditions not met (red); best loglikelihood not replicated; consid     
+ moderate  fma   varying   4       NA Mplus: not replicated; did not terminate; SE warning | fmmflow: first-order optimality conditions not met (red); best loglikelihood not replicated; consid                                   
+ missing   fmm2  equal     2  -9.6866 Mplus: not replicated; non-positive-definite matrix; negative variance; parameter fixed | fmmflow: best loglikelihood not replicated; consider more starts; factor variance at its lower boun
+ missing   fmm2  equal     3  -0.7373 Mplus: not replicated; non-positive-definite matrix; negative variance | fmmflow: factor variance at its lower bound (class 1); no observation assigned to class 2; informat                 
+ missing   fmm2  equal     4  -0.4502 Mplus: not replicated; non-positive-definite matrix; negative variance | fmmflow: factor variance at its lower bound (class 3); factor variance at its lower bound (class 2)                 
+ missing   fmm4  varying   3       NA Mplus: not replicated; did not terminate; SE warning                                                                                                                                         
+ missing   fmm4  varying   4  -0.1225 Mplus: not replicated; non-positive-definite matrix; negative variance; SE warning | fmmflow: first-order optimality conditions not met (red); best loglikelihood not replicated; consid     
+ missing   fmm4  equal     4  -0.0003 fmmflow: best loglikelihood not replicated; consider more starts                                                                                                                             
+ missing   fma   varying   4  -2.8946 Mplus: not replicated; non-positive-definite matrix; negative variance | fmmflow: first-order optimality conditions not met (red); best loglikelihood not replicated; consid                 
+ varying   fmm1  equal     3  -0.0004 fmmflow: no observation assigned to class 1; information matrix ill-conditioned (condition number 1                                                                                          
+ varying   fmm2  equal     3  -9.0369 Mplus: not replicated; non-positive-definite matrix; negative variance; parameter fixed | fmmflow: factor variance at its lower bound (class 1)                                              
+ varying   fmm2  equal     4 -10.5563 Mplus: not replicated; non-positive-definite matrix; negative variance | fmmflow: factor variance at its lower bound (class 2); factor variance at its lower bound (class 1)                 
+ varying   fmm4  varying   4   9.1316 Mplus: not replicated; non-positive-definite matrix; negative variance; SE warning | fmmflow: first-order optimality conditions not met (red); best loglikelihood not replicated; consid     
+ nonnormal lpa   varying   4   5.3397 fmmflow: first-order optimality conditions not met (red); residual variance at its lower bound (y1,                                                                                          
+ nonnormal lpa   equal     4  -0.0003 Mplus: SE warning                                                                                                                                                                            
+ nonnormal fmm1  equal     3   0.0005 Mplus: SE warning                                                                                                                                                                            
+ nonnormal fmm1  equal     4  -0.0003 Mplus: SE warning                                                                                                                                                                            
+ nonnormal fmm2  equal     3   8.8329 Mplus: not replicated; parameter fixed | fmmflow: factor variance at its lower bound (class 3); outer-product matrix of the scores singular:                                                 
+ nonnormal fmm2  equal     4   9.0688 Mplus: not replicated; non-positive-definite matrix; negative variance | fmmflow: factor variance at its lower bound (class 4); outer-product matrix of the scores singular:                 
+ nonnormal fmm3  equal     4   0.0005 Mplus: SE warning                                                                                                                                                                            
+ nonnormal fmm4  varying   3  -0.0680 Mplus: non-positive-definite matrix; negative variance | fmmflow: first-order conditions not met at the reported solution (a Newton step would raise the log                                 
+ nonnormal fmm4  equal     4  -0.0004 fmmflow: best loglikelihood replicated only 2 time(s), fewer than the 3 required; consider more sta                                                                                          
+ factor    fmm2  equal     3  -5.4851 Mplus: not replicated; non-positive-definite matrix; negative variance                                                                                                                       
+ factor    fmm2  equal     4       NA Mplus: not replicated; did not terminate; SE warning | fmmflow: first-order optimality conditions not met (red); best loglikelihood not replicated; consid                                   
+ factor    fmm3  equal     4   0.0003 fmmflow: best loglikelihood replicated only 2 time(s), fewer than the 3 required; consider more sta                                                                                          
+ factor    fmm4  varying   3  -1.7123 Mplus: non-positive-definite matrix; negative variance; SE warning | fmmflow: first-order optimality conditions not met (red); best loglikelihood not replicated; consid                     
+ factor    fmm4  varying   4  22.5458 Mplus: not replicated; non-positive-definite matrix; negative variance; SE warning | fmmflow: first-order optimality conditions not met (red); best loglikelihood not replicated; consid     
+ factor    fmm4  equal     3   0.0001 fmmflow: best loglikelihood not replicated; consider more starts                                                                                                                             
+ factor    fmm4  equal     4   0.0002 fmmflow: best loglikelihood not replicated; consider more starts                                                                                                                             
+ factor    fma   varying   3  -0.4042 Mplus: not replicated; non-positive-definite matrix; negative variance; SE warning | fmmflow: first-order optimality conditions not met (red); best loglikelihood not replicated; consid     
+ factor    fma   varying   4  -4.3544 Mplus: not replicated; non-positive-definite matrix; negative variance | fmmflow: first-order optimality conditions not met (red); best loglikelihood not replicated; consid                 
+
+Total: 192 model fits, 156 distinct models. Comparable: 117; of these, identical loglikelihood at three decimals: 117.
+Mixtures only: 144 models, 105 comparable, 105 with identical loglikelihood.

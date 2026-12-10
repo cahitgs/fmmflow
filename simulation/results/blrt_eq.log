@@ -1,0 +1,17 @@
+[2026-11-21 23:15] 56 of 400 replications done
+[2026-11-22 00:49] 112 of 400 replications done
+112 of 400 replications are already saved
+[2026-12-09 02:20] fmmflow 0.2.0: 288 replications to run on 14 processes
+280 of 400 replications are already saved
+[2026-12-09 18:14] fmmflow 0.2.0: 120 replications to run on 14 processes
+fmmflow 0.2.0 | 200 replications per cell | 14 processes | 226.3 min in this run | failed replications: 0
+
+  cell                test k                                       subset replications rejection_rate  mc_se rejection_rate_upper mean_draws share_draws_nonreplicated share_draws_inadmissible median_T mean_minutes
+   two smaller model false 2                             all replications          200         1.0000 0.0000               1.0000       40.0                     0.152                  0.00025    914.6         11.8
+   two smaller model false 2 observed solutions replicated and admissible          200         1.0000 0.0000               1.0000       40.0                     0.152                  0.00025    914.6         11.8
+   two  smaller model true 3                             all replications          200         0.0650 0.0174               0.0600       33.2                     0.187                  0.00000     14.3         11.8
+   two  smaller model true 3 observed solutions replicated and admissible          171         0.0760 0.0203               0.0702       34.3                     0.187                  0.00000     14.4         12.1
+ three smaller model false 3                             all replications          200         1.0000 0.0000               1.0000       40.0                     0.169                  0.00000     58.7         32.4
+ three smaller model false 3 observed solutions replicated and admissible          200         1.0000 0.0000               1.0000       40.0                     0.169                  0.00000     58.7         32.4
+ three  smaller model true 4                             all replications          200         0.0450 0.0147               0.0350       30.4                     0.339                  0.00000     15.3         32.4
+ three  smaller model true 4 observed solutions replicated and admissible          121         0.0496 0.0197               0.0413       32.1                     0.331                  0.00000     15.7         33.7

@@ -17,10 +17,10 @@
 #' * `lpa`: latent profile analysis, no factor. Class-specific means; residual
 #'   variances class-varying (`residuals = "varying"`, default) or invariant.
 #' * `fmm1`: invariant loadings and intercepts; classes differ only in factor
-#'   means (class 1 fixed at 0); factor variance fixed at 1; invariant
+#'   means (fixed at 0 in one class); factor variance fixed at 1; invariant
 #'   residuals.
-#' * `fmm2`: as `fmm1` plus class-varying factor variances (class 1 fixed at
-#'   1 for identification).
+#' * `fmm2`: as `fmm1` plus class-varying factor variances (fixed at 1 in
+#'   one class for identification).
 #' * `fmm3`: invariant loadings; class-varying intercepts; factor mean fixed
 #'   at 0 and variance fixed at 1 in all classes; invariant residuals.
 #' * `fmm4`: class-varying loadings, intercepts, and (by default) residual
@@ -30,12 +30,24 @@
 #'   class-varying (default) or invariant. Note `fma` with
 #'   `residuals = "equal"` is identical to `fmm3`.
 #'
-#' Identification: whenever all loadings are free the factor scale is set by
-#' fixing the factor variance to 1; whenever intercepts are class-varying the
-#' factor mean is fixed to 0 in all classes. Mixture weights use a softmax
-#' parameterization with the last class as reference.
+#' Identification. All loadings are free in every factor preset. The scale
+#' of the factor is set by fixing its variance to 1 in every class; in
+#' `fmm2`, whose factor variances differ between classes, the variance is
+#' fixed in one class and free in the others. The location of the factor is
+#' set by fixing its mean to 0 in every class when the intercepts are
+#' class-specific, and in one class when they are invariant (`fmm1`,
+#' `fmm2`). Mixture weights use a softmax parameterization with one class
+#' as reference. The class whose factor mean and variance are fixed and the
+#' reference class of the weights are positions in the order in which the
+#' classes are estimated, not in the order in which they are reported:
+#' classes are reported in the order chosen by `sort_by` in
+#' [fit_fmm_single()], and the parameter labels of a fit carry the reported
+#' class numbers. The sign of the factor is fixed after estimation (see
+#' [fit_fmm_single()]).
 #'
-#' @return `fmm_presets()` returns a data frame describing each preset.
+#' @return `fmm_presets()` returns a data frame describing each preset. In
+#'   its columns `factor_mean` and `factor_variance`, "c1" is the first
+#'   class in estimation order.
 #' @examples
 #' fmm_presets()
 #' @export

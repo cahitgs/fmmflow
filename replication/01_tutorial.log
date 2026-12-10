@@ -1,0 +1,114 @@
+Uyarı mesajları:
+package 'OpenMx' was built under R version 4.6.2 
+fmmflow data check
+  Indicators:  y1, y2, y3, y4, y5, y6
+  Rows:        700 total, 700 complete, 0 incomplete
+  Descriptives:
+ indicator  mean    sd    min   max n_unique n_missing
+        y1 3.910 1.687 -0.297 8.198      700         0
+        y2 3.797 1.675 -0.821 7.961      700         0
+        y3 3.682 0.965  0.543 6.288      700         0
+        y4 3.727 1.085 -0.132 7.169      700         0
+        y5 3.764 1.598 -0.189 8.683      700         0
+        y6 3.789 1.721 -0.660 7.938      700         0
+  No concerns detected.
+ model k npar       LL converged replicated admissible best_ll_reps      AIC      BIC     aBIC     CAIC      AWE entropy smallest_class_pct smallest_class_n min_avg_pp
+   lpa 1   12 -7423.47      TRUE       TRUE       TRUE           20 14870.94 14925.55 14887.45 14937.55 15040.17      NA             100.00              700         NA
+   lpa 2   25 -6749.47      TRUE       TRUE       TRUE           20 13548.95 13662.72 13583.34 13687.72 13901.50    0.94              36.57              256       0.98
+   lpa 3   38 -6373.85      TRUE       TRUE       TRUE           20 12823.71 12996.65 12875.99 13034.65 13359.59    0.91              25.00              175       0.93
+   lpa 4   51 -6080.76      TRUE       TRUE       TRUE           20 12263.51 12495.62 12333.68 12546.62 12982.72    0.91              17.57              123       0.95
+   lpa 5   64 -5805.97      TRUE       TRUE       TRUE           20 11739.94 12031.21 11828.00 12095.21 12642.48    0.94              16.86              118       0.95
+   lpa 6   77 -5570.07      TRUE       TRUE       TRUE           20 11294.13 11644.56 11400.07 11721.56 12380.00    0.95              15.43              108       0.96
+   fma 1   18 -6483.09      TRUE       TRUE       TRUE           20 13002.18 13084.10 13026.95 13102.10 13256.02      NA             100.00              700         NA
+   fma 2   31 -5721.66      TRUE       TRUE       TRUE           20 11505.31 11646.40 11547.97 11677.40 11942.48    1.00              36.00              252       1.00
+   fma 3   44 -4943.22      TRUE       TRUE       TRUE           20  9974.44 10174.68 10034.97 10218.68 10594.93    1.00              31.14              218       1.00
+   fma 4   57 -4915.07     FALSE      FALSE      FALSE            1  9944.14 10203.55 10022.57 10260.55 10747.97    1.00               0.14                1       1.00
+   fma 5   70 -4894.34     FALSE      FALSE      FALSE            0  9928.67 10247.25 10024.98 10317.25 10915.82    0.99               0.14                1       0.89
+   fma 6   83 -4877.85     FALSE      FALSE      FALSE            0  9921.70 10299.44 10035.90 10382.44 11092.18    0.99               0.14                1       0.90
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       warnings
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+                                                     first-order optimality conditions not met (red); best loglikelihood not replicated; consider more starts; residual variance at its lower bound (y1, class 3); residual variance at its lower bound (y2, class 3); residual variance at its lower bound (y3, class 3); residual variance at its lower bound (y4, class 3); residual variance at its lower bound (y5, class 3); residual variance at its lower bound (y6, class 3); information matrix not positive definite
+                                                     first-order optimality conditions not met (red); best loglikelihood not replicated; consider more starts; residual variance at its lower bound (y1, class 4); residual variance at its lower bound (y2, class 4); residual variance at its lower bound (y3, class 4); residual variance at its lower bound (y4, class 4); residual variance at its lower bound (y5, class 4); residual variance at its lower bound (y6, class 4); information matrix not positive definite
+ first-order optimality conditions not met (red); best loglikelihood not replicated; consider more starts; residual variance at its lower bound (y1, class 4); residual variance at its lower bound (y2, class 4); residual variance at its lower bound (y3, class 4); residual variance at its lower bound (y4, class 4); residual variance at its lower bound (y5, class 4); residual variance at its lower bound (y6, class 4); residual variance at its lower bound (y2, class 6); information matrix not positive definite
+
+Classroom budget against reporting budget:
+ model k LL_report   LL_demo  same reps_report reps_demo
+   lpa 1 -7423.471 -7423.471  TRUE          20         5
+   lpa 2 -6749.474 -6749.474  TRUE          20         5
+   lpa 3 -6373.854 -6373.854  TRUE          20         5
+   lpa 4 -6080.755 -6080.755  TRUE          20         5
+   lpa 5 -5805.970 -5805.970  TRUE          20         5
+   lpa 6 -5570.066 -5570.066  TRUE          20         5
+   fma 1 -6483.090 -6483.090  TRUE          20         5
+   fma 2 -5721.657 -5721.657  TRUE          20         5
+   fma 3 -4943.218 -4943.218  TRUE          20         5
+   fma 4 -4915.071 -4921.720 FALSE           1         2
+   fma 5 -4894.335 -4903.675 FALSE           0         0
+   fma 6 -4877.852 -4888.713 FALSE           0         0
+
+Equal residual variances, 200/20 against 1000/50 starts:
+ k LL_200_20 reps_200_20 LL_1000_50 reps_1000_50 same
+ 1 -6483.090          20  -6483.090           50 TRUE
+ 2 -5826.952          20  -5826.952           50 TRUE
+ 3 -4947.038          20  -4947.038           50 TRUE
+ 4 -4939.675           2  -4939.675           14 TRUE
+BLRT k = 2: 99 bootstrap draws on 6 processes
+BLRT k = 3: 99 bootstrap draws on 6 processes
+blrt() warning: BLRT k = 4: the observed 4-class solution is not replicated, so the observed statistic may be wrong. Refit `run` with more starts. 
+blrt() warning: BLRT k = 4: the observed 4-class solution is not admissible, so the observed statistic does not compare two proper solutions (see ?blrt, "When the test is not informative"). 
+BLRT k = 4: 99 bootstrap draws on 6 processes
+blrt() warning: BLRT k = 4: 91 bootstrap draw(s) were not replicated and are within reach of the observed statistic (56.29): the p-value would be between 0.040 and 0.950 if their statistics moved by the largest change a refit produced; increase `starts` or `max_refits`. 
+Bootstrapped likelihood ratio test (k vs k - 1)
+ k        T    p p_lower p_upper T_boot_max
+ 2 1522.866 0.01    0.01    0.01     60.715
+ 3 1556.879 0.01    0.01    0.01     65.744
+ 4   56.293 0.04    0.04    0.95     60.731
+Bootstrap draws:
+ k used failed not_replicated negative refitted inadmissible refit_gain_max
+ 2   99      0             82        0       87           76         26.980
+ 3   99      0             94        0       95           92         27.422
+ 4   99      0             95        0       96           97         21.093
+Bootstrap fits: 40/8 random starts; replication required 3 times; at most 1
+refit(s) with doubled starts. p_lower and p_upper are sensitivity
+values, not bounds: the p-value if every unreplicated draw is moved by
+refit_gain_max, the largest change in T that a refit produced. Per-draw record: attr(x, "draws").
+BLRT k = 2: 99 bootstrap draws on 6 processes
+BLRT k = 3: 99 bootstrap draws on 6 processes
+blrt() warning: BLRT k = 4: the observed 4-class solution is not replicated, so the observed statistic may be wrong. Refit `run` with more starts. 
+BLRT k = 4: 99 bootstrap draws on 6 processes
+Bootstrapped likelihood ratio test (k vs k - 1)
+ k        T    p p_lower p_upper T_boot_max
+ 2 1312.276 0.01    0.01    0.01     25.125
+ 3 1759.827 0.01    0.01    0.01     32.566
+ 4   14.726 0.47    0.47    0.58     23.227
+Bootstrap draws:
+ k used failed not_replicated negative refitted inadmissible refit_gain_max
+ 2   99      0             27        0       48            1         14.626
+ 3   99      0             12        0       28            0          0.166
+ 4   99      0             21        0       24            0          9.917
+Bootstrap fits: 40/8 random starts; replication required 3 times; at most 1
+refit(s) with doubled starts. p_lower and p_upper are sensitivity
+values, not bounds: the p-value if every unreplicated draw is moved by
+refit_gain_max, the largest change in T that a refit produced. Per-draw record: attr(x, "draws").
+blrt() warning: BLRT k = 4: the observed 4-class solution is not replicated, so the observed statistic may be wrong. Refit `run` with more starts. 
+BLRT k = 4: 99 bootstrap draws on 6 processes
+Bootstrapped likelihood ratio test (k vs k - 1)
+ k      T    p p_lower p_upper T_boot_max
+ 4 14.726 0.53    0.53    0.53     28.437
+Bootstrap draws:
+ k used failed not_replicated negative refitted inadmissible refit_gain_max
+ 4   99      0             13        0       11            0              0
+Bootstrap fits: 100/20 random starts; replication required 3 times; at most 1
+refit(s) with doubled starts. p_lower and p_upper are sensitivity
+values, not bounds: the p-value if every unreplicated draw is moved by
+refit_gain_max, the largest change in T that a refit produced. Per-draw record: attr(x, "draws").
+
+Done. Results in replication/output

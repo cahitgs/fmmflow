@@ -1,0 +1,40 @@
+"name","value"
+"n",800
+"share_correctly_assigned",0.8
+"entropy",0.641226738879886
+"avg_posterior_class1",0.850556727037432
+"avg_posterior_class2",0.753561150859961
+"avg_posterior_class3",0.874982676870936
+"proportion_class1",0.126943821783915
+"proportion_class2",0.348781664641858
+"proportion_class3",0.524274513574227
+"count_class1",90
+"count_class2",282
+"count_class3",428
+"generating_proportion_class1",0.164230575699733
+"generating_proportion_class2",0.311570370407706
+"generating_proportion_class3",0.524199053892561
+"realized_proportion_class1",0.1525
+"realized_proportion_class2",0.30375
+"realized_proportion_class3",0.54375
+"level_share_factor",0.0334851616250567
+"level_share_elevation",0.0437144446917192
+"gradient_max",5.25861555855656e-07
+"ll_gain",6.83790902744197e-15
+"condition_number",406.983680096823
+"missing_share",0.100833333333333
+"D_latent1_assigned1",0.753779352341961
+"D_latent2_assigned1",0.0473881143873883
+"D_latent3_assigned1",0.000542202199982886
+"D_latent1_assigned2",0.244164506118368
+"D_latent2_assigned2",0.761594810491362
+"D_latent3_assigned2",0.106574928410918
+"D_latent1_assigned3",0.00205614153967065
+"D_latent2_assigned3",0.191017075121249
+"D_latent3_assigned3",0.892882869389099
+"seconds: lpa, k = 1..6",44.95
+"seconds: fma, class-varying residual variances, k = 1..6",164.85
+"seconds: fma, equal residual variances, k = 1..6",96.56
+"seconds: fmm1, fmm2, fmm4, k = 1..4",534.05
+"seconds: BLRT, equal residual variances, k = 2..4, 99 draws, 40/8 starts, 6 processes",641.48
+"seconds: BLRT, equal residual variances, k = 4, 99 draws, 100/20 starts, 6 processes",655.28

@@ -1,0 +1,7 @@
+easy       N =  700, missing  0.0%: largest difference in a mean or variance 0.00035
+moderate   N =  800, missing  0.0%: largest difference in a mean or variance 0.00049
+missing    N =  800, missing 10.2%: largest difference in a mean or variance 0.00050
+varying    N =  900, missing  0.0%: largest difference in a mean or variance 0.00047
+nonnormal  N =  800, missing  0.0%: largest difference in a mean or variance 0.00049
+factor     N = 1000, missing  0.0%: largest difference in a mean or variance 0.00048
+All data sets agree at the precision Mplus prints.

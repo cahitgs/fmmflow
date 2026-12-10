@@ -1,0 +1,14 @@
+Bootstrapped likelihood ratio test (k vs k - 1)
+ k        T    p p_lower p_upper T_boot_max
+ 2 1312.276 0.01    0.01    0.01     25.125
+ 3 1759.827 0.01    0.01    0.01     32.566
+ 4   14.726 0.47    0.47    0.58     23.227
+Bootstrap draws:
+ k used failed not_replicated negative refitted inadmissible refit_gain_max
+ 2   99      0             27        0       48            1         14.626
+ 3   99      0             12        0       28            0          0.166
+ 4   99      0             21        0       24            0          9.917
+Bootstrap fits: 40/8 random starts; replication required 3 times; at most 1
+refit(s) with doubled starts. p_lower and p_upper are sensitivity
+values, not bounds: the p-value if every unreplicated draw is moved by
+refit_gain_max, the largest change in T that a refit produced. Per-draw record: attr(x, "draws").

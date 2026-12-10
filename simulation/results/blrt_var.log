@@ -1,0 +1,7 @@
+[2026-12-09 22:00] fmmflow 0.2.0: 100 replications to run on 14 processes
+fmmflow 0.2.0 | 100 replications per cell | 14 processes | 184.3 min in this run | failed replications: 0
+
+    cell                test k                                       subset replications rejection_rate mc_se rejection_rate_upper mean_draws share_draws_nonreplicated share_draws_inadmissible median_T mean_minutes
+ varying smaller model false 2                             all replications          100           1.00 0.000                    1       40.0                     0.828                    0.822    923.5         23.4
+ varying smaller model false 2 observed solutions replicated and admissible          100           1.00 0.000                    1       40.0                     0.828                    0.822    923.5         23.4
+ varying  smaller model true 3                             all replications          100           0.02 0.014                    0       26.2                     0.915                    0.919     44.4         23.4

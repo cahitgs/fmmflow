@@ -26,11 +26,18 @@ test_that("fit_table honors its column contract", {
   skip_if_no_openmx()
   run <- make_run()
   tab <- fit_table(run)
-  expect_named(tab, c("model", "k", "npar", "LL", "converged", "best_ll_reps",
+  expect_named(tab, c("model", "k", "npar", "LL", "converged", "replicated",
+                      "admissible", "best_ll_reps",
                       "AIC", "BIC", "aBIC", "CAIC", "AWE", "entropy",
-                      "smallest_class_pct", "min_avg_pp", "warnings"))
+                      "smallest_class_pct", "smallest_class_n", "min_avg_pp",
+                      "warnings"))
   expect_equal(tab$k, c(1, 2))
   expect_true(all(tab$converged))
+  # the smallest class is reported as a count as well as a percentage
+  expect_equal(tab$smallest_class_n[tab$k == 1], 250L)
+  expect_equal(tab$smallest_class_n[tab$k == 2],
+               min(table(classify(run$fits$k2))))
+  expect_equal(tab$smallest_class_pct, 100 * tab$smallest_class_n / 250)
   # list method rbinds runs
   tab2 <- fit_table(list(run, run))
   expect_equal(nrow(tab2), 4)
@@ -50,6 +57,16 @@ test_that("single-fit methods work", {
   cf <- coef(fit)
   expect_true(is.numeric(cf) && !is.null(names(cf)))
   expect_equal(nrow(coef(fit, type = "tidy")), fit$npar)
+  # coef() and vcov() are in the same order, so that z statistics can be
+  # formed position by position
+  for (type in c("ml", "robust")) {
+    V <- vcov(fit, type = type)
+    expect_identical(rownames(V), names(cf))
+    expect_identical(colnames(V), names(cf))
+    se <- if (type == "ml") fit$estimates$se else fit$estimates$se_robust
+    expect_equal(unname(cf / sqrt(diag(V))), fit$estimates$estimate / se,
+                 tolerance = 1e-10)
+  }
   ll <- logLik(fit)
   expect_s3_class(ll, "logLik")
   expect_equal(as.numeric(stats::BIC(ll)), unname(fit$indices["BIC"]),

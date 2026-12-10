@@ -1,0 +1,7 @@
+"condition","n","classes","proportions","observed_class_counts","missing_share","distribution","seed"
+"easy",700,3,"0.35/0.33/0.32","239/242/219",0,"normal",NA
+"moderate",800,3,"0.55/0.3/0.15","416/267/117",0,"normal",20261101
+"missing",800,3,"0.55/0.3/0.15","416/267/117",0.102,"normal",20261101
+"varying",900,3,"0.45/0.35/0.2","401/327/172",0,"normal",20261102
+"nonnormal",800,3,"0.55/0.3/0.15","456/227/117",0,"standardized chi-square with 4 df (factor and residuals)",20261103
+"factor",1000,2,"0.65/0.35","641/359",0,"normal",20261104

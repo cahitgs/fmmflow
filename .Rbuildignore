@@ -5,3 +5,6 @@
 ^dev$
 ^validation$
 ^\.gitignore$
+^revizyon$
+^replication$
+^simulation$
